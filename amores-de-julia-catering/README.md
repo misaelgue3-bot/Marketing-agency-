@@ -15,7 +15,8 @@ Open `index.html` and edit the `SITE` block near the bottom:
 
 Also confirm:
 
-- The guisos list. It is a SAMPLE: edit the cards in the GUISOS section and the matching `ITEMS` list in the script.
+- The guisos list holds the restaurant's 7 guisos (lengua, birria, costillas, chicharrón en chipotle, pollo en mole negro, frijoles puercos, arroz rojo). To change one, edit its card in the GUISOS section and the matching `ITEMS` entry in the script.
+- Guiso photos are free Wikimedia Commons stand-ins, credited in the footer. Swap in the kitchen's own photos when you have them (and drop that credit line).
 - Whether rice and beans are one pick together or one pick each (now: one each).
 - Whether catering is drop-off, or includes staff to serve.
 

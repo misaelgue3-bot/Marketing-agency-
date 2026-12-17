@@ -359,24 +359,48 @@
     padding: 9px 15px 9px 10px; font: 800 .78rem/1.1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
   .tortilla-badge svg { width: 24px; height: 24px; flex: none; }
   .rule-note { margin-top: 14px; color: var(--on-navy); font-size: .95rem; }
-  .guisos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 14px; margin-top: 16px; }
-  .guiso { --c: var(--magenta); background: var(--paper); color: var(--ink); border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column;
-    border-top: 8px solid var(--c); transition: transform .15s ease, box-shadow .15s ease; }
+  .pick-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+  .pick-chips:empty { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--navy); border: 0; border-radius: 999px;
+    padding: 6px 8px 6px 12px; font: 700 .8rem/1.1 var(--body); cursor: pointer; animation: chipIn .25s ease; }
+  .chip b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .75rem; }
+  .chip:hover b { background: var(--magenta); }
+  @keyframes chipIn { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pick-toast { position: absolute; left: 50%; top: -14px; transform: translate(-50%, -100%); background: var(--magenta); color: #fff; border-radius: 999px;
+    padding: 9px 16px; font: 700 .86rem/1.2 var(--body); white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.3); opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; max-width: 92vw; white-space: normal; text-align: center; }
+  .pick-toast.show { opacity: 1; transform: translate(-50%, -110%); }
+  .hearts.bump span.on:last-of-type, .hearts.bump { animation: bump .35s ease; }
+  @keyframes bump { 50% { transform: scale(1.18); } }
+  .guisos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin-top: 22px; }
+  .guiso { --c: var(--magenta); position: relative; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 0; overflow: hidden; display: flex;
+    flex-direction: column; text-align: left; font: inherit; border: 0; border-top: 8px solid var(--c); cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, opacity .2s; -webkit-tap-highlight-color: transparent; }
   .guiso:nth-child(6n+2) { --c: var(--turq); } .guiso:nth-child(6n+3) { --c: var(--orange); } .guiso:nth-child(6n+4) { --c: var(--green); }
   .guiso:nth-child(6n+5) { --c: var(--purple); } .guiso:nth-child(6n+6) { --c: var(--yellow); }
-  .guiso h3 { font-size: 1.08rem; color: var(--navy); }
-  .guiso p { margin-top: 6px; color: var(--ink-soft); font-size: .92rem; line-height: 1.45; }
-  .guiso .pick-row { margin-top: auto; padding-top: 14px; }
-  .guiso.picked { box-shadow: 0 0 0 4px var(--yellow); transform: translateY(-2px); }
-  .pick-btn { font: 800 .8rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; background: var(--yellow); color: var(--navy); border: 0;
-    border-radius: 999px; padding: 12px 16px; cursor: pointer; min-height: 44px; width: 100%; }
-  .pick-btn:hover { background: #FFD45A; }
-  .guiso.picked .pick-btn { background: var(--magenta); color: #fff; }
-  .pick-btn:disabled { background: #E6E8EE; color: #7C869A; cursor: not-allowed; }
-  .menu-group > h3 { margin-top: 40px; }
-  @media (max-width: 520px) { .guisos-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .guiso { padding: 14px 13px 13px; }
-    .guiso h3 { font-size: .95rem; } .guiso p { font-size: .84rem; } .pick-btn { padding: 11px 8px; font-size: .74rem; }
-    .picker { top: 74px; padding: 10px 12px; } .tortilla-badge { font-size: .7rem; } }
+  .guiso:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(0,0,0,.25); }
+  .guiso:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+  .g-photo { position: relative; display: block; aspect-ratio: 4 / 3; background: #E9DCC4; overflow: hidden; }
+  .g-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .guiso:hover .g-photo img { transform: scale(1.04); }
+  .g-check { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.9); color: transparent; border: 3px solid #fff; font: 900 1.1rem/1 var(--body); box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    transition: background .15s, color .15s, transform .2s; }
+  .g-body { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
+  .g-name { font: 400 1.02rem/1.15 var(--display); color: var(--navy); text-transform: uppercase; }
+  .g-desc { margin-top: 6px; color: var(--ink-soft); font-size: .9rem; line-height: 1.45; }
+  .g-cta { margin-top: auto; padding-top: 12px; font: 800 .78rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--magenta); }
+  .guiso.picked { box-shadow: 0 0 0 4px var(--yellow), 0 14px 26px rgba(0,0,0,.25); transform: translateY(-3px); }
+  .guiso.picked .g-check { background: var(--magenta); color: #fff; transform: scale(1.08); }
+  .guiso.picked .g-cta { color: var(--green); }
+  .guiso.full:not(.picked) { opacity: .55; }
+  .guiso.full:not(.picked):hover { transform: none; }
+  .photo-credits { font-size: .72rem; line-height: 1.6; opacity: .7; padding-bottom: 26px; position: relative; z-index: 2; padding-right: 110px; }
+  .photo-credits a { color: inherit; }
+  .photo-note { margin-top: 14px; color: var(--on-navy); font-size: .82rem; opacity: .8; }
+  @media (max-width: 520px) { .guisos-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .g-body { padding: 10px 11px 12px; }
+    .g-name { font-size: .9rem; } .g-desc { font-size: .78rem; } .g-cta { font-size: .7rem; } .g-check { width: 32px; height: 32px; top: 7px; right: 7px; }
+    .picker { top: 74px; padding: 10px 12px; } .tortilla-badge { font-size: .7rem; } .chip { font-size: .74rem; } }
   .cart-list .rm { background: none; border: 2px solid var(--navy); color: var(--navy); border-radius: 999px; padding: 7px 12px; font: 800 .72rem/1 var(--body);
     letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .cart-list .incl { font-weight: 700; color: var(--orange); font-size: .86rem; text-transform: uppercase; letter-spacing: .06em; }
@@ -487,7 +511,7 @@
     </div>
   </section>
 
-  <!-- ---------- GUISOS (SAMPLE list: confirm the real guisos with the restaurant). Up to 6 picks; rice and beans count. ---------- -->
+  <!-- ---------- GUISOS: the restaurant's 7 guisos (from Misa, Dec 17). Up to 6 picks; rice and beans count. Photos are free Wikimedia Commons stand-ins, credited in the footer. ---------- -->
   <section id="menu" class="menu">
     <div class="wrap">
       <span class="eyebrow" data-es="Escoge tus guisos">Pick your guisos</span>
@@ -495,95 +519,47 @@
       <p class="lede" data-es="Escoge hasta 6 guisos para tu evento. El arroz y los frijoles cuentan como guisos, y las tortillas hechas a mano van incluidas.">Pick up to 6 guisos for your event. Rice and beans count as picks, and handmade tortillas are included.</p>
 
       <div class="picker" id="picker">
+        <div class="pick-toast" id="pick-toast" role="status" aria-live="polite"></div>
         <div class="picker-count">
           <span class="hearts" id="hearts" aria-hidden="true"></span>
           <strong id="pick-text" aria-live="polite">0 of 6 picked</strong>
         </div>
+        <div class="pick-chips" id="pick-chips"></div>
         <span class="tortilla-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F6D9A6"/><g fill="#C98A3E"><circle cx="8" cy="9" r="1.4"/><circle cx="15" cy="7.5" r="1.1"/><circle cx="16" cy="14" r="1.5"/><circle cx="9.5" cy="15.5" r="1.1"/><circle cx="12.5" cy="11.5" r="0.9"/></g></svg><span data-es="Tortillas hechas a mano incluidas">Handmade tortillas included</span></span>
       </div>
 
-      <div class="menu-group">
-        <h3 data-es="Guisos de la casa">House guisos</h3>
-        <div class="guisos-grid">
-          <div class="guiso" data-item="mole">
-            <h3>Pollo en mole</h3>
-            <p data-es="El mole de la casa, con ajonjolí.">The chef's own mole, with sesame.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="tinga">
-            <h3>Tinga de pollo</h3>
-            <p data-es="Pollo deshebrado en jitomate y chipotle.">Shredded chicken in tomato and chipotle.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="cochinita">
-            <h3>Cochinita pibil</h3>
-            <p data-es="Cerdo horneado en achiote, con cebolla curtida.">Pork slow-roasted in achiote, with pickled onion.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="chicharron">
-            <h3>Chicharrón en salsa verde</h3>
-            <p data-es="Chicharrón guisado en salsa verde.">Pork rinds simmered in green salsa.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="chile-verde">
-            <h3>Chile verde</h3>
-            <p data-es="Puerco en tomatillo y chile verde.">Pork in tomatillo and green chile.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="bistec">
-            <h3>Bistec en salsa roja</h3>
-            <p data-es="Bistec guisado en salsa roja.">Beef simmered in red salsa.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="picadillo">
-            <h3>Picadillo</h3>
-            <p data-es="Carne molida con papa y zanahoria.">Ground beef with potato and carrot.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="papas-chorizo">
-            <h3>Papas con chorizo</h3>
-            <p data-es="Papa con chorizo.">Potatoes with chorizo.</p>
-            <div class="pick-row"></div>
-          </div>
-        </div>
+      <div class="guisos-grid" id="guisos-grid">
+          <button type="button" class="guiso" data-pick="lengua" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/TeG_lengua_taco.jpg/960px-TeG_lengua_taco.jpg" width="480" height="360" loading="lazy" alt="Beef tongue in salsa verde" data-es-alt="Lengua de res en salsa verde"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Lengua de res en salsa verde</span><span class="g-desc" data-es="Lengua de res cocida hasta quedar suavecita, en salsa verde de tomatillo.">Beef tongue, slow-cooked until tender, in green tomatillo salsa.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="birria" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Plato_de_birria.jpg/960px-Plato_de_birria.jpg" width="480" height="360" loading="lazy" alt="A plate of birria with limes and tortillas" data-es-alt="Un plato de birria con limones y tortillas"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Birria</span><span class="g-desc" data-es="Carne guisada lentamente en adobo de chiles y especias.">Meat slow-braised in a chile and spice adobo.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="costillas" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg/960px-Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" width="480" height="360" loading="lazy" alt="Meat stewed in salsa verde" data-es-alt="Carne guisada en salsa verde"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Costillas de res en salsa verde</span><span class="g-desc" data-es="Costillas de res guisadas en salsa verde de tomatillo.">Beef ribs simmered in green tomatillo salsa.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="chicharron" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Chicharr%C3%B3n_en_salsa_verde.jpg/960px-Chicharr%C3%B3n_en_salsa_verde.jpg" width="480" height="360" loading="lazy" alt="Stewed pork chicharrón with beans" data-es-alt="Chicharrón guisado con frijoles"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Chicharrón de puerco en salsa chipotle</span><span class="g-desc" data-es="Chicharrón de puerco guisado en salsa de chipotle.">Pork chicharrón simmered in a smoky chipotle salsa.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="mole" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pollo_Mole_Negro_Restaurante_Terranova.jpg/960px-Pollo_Mole_Negro_Restaurante_Terranova.jpg" width="480" height="360" loading="lazy" alt="Chicken in mole negro with rice" data-es-alt="Pollo en mole negro con arroz"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Pollo en mole negro</span><span class="g-desc" data-es="Pollo bañado en mole negro.">Chicken in a dark, rich mole negro.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="frijoles" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg/960px-Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" width="480" height="360" loading="lazy" alt="A taco of frijoles puercos" data-es-alt="Un taco de frijoles puercos"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name">Frijoles puercos</span><span class="g-desc" data-es="Frijoles guisados con puerco y chorizo. Cuentan como un guiso.">Beans cooked with pork and chorizo. Counts as one pick.</span><span class="g-cta"></span></span>
+          </button>
+          <button type="button" class="guiso" data-pick="arroz" aria-pressed="false">
+            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mexican_rice_and_beans.jpg/960px-Mexican_rice_and_beans.jpg" width="480" height="360" loading="lazy" alt="Red Mexican rice" data-es-alt="Arroz rojo"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-body"><span class="g-name" data-es="Arroz rojo">Red rice</span><span class="g-desc" data-es="Arroz guisado en jitomate. Cuenta como un guiso.">Rice cooked in tomato. Counts as one pick.</span><span class="g-cta"></span></span>
+          </button>
       </div>
 
-      <div class="menu-group">
-        <h3 data-es="Verduras">Vegetables</h3>
-        <div class="guisos-grid">
-          <div class="guiso" data-item="rajas">
-            <h3>Rajas con crema</h3>
-            <p data-es="Rajas de poblano con crema y elote.">Poblano strips with cream and corn.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="calabacitas">
-            <h3>Calabacitas</h3>
-            <p data-es="Calabacita con elote y jitomate.">Squash with corn and tomato.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="nopales">
-            <h3>Nopales en salsa</h3>
-            <p data-es="Nopales guisados en salsa.">Cactus paddles in salsa.</p>
-            <div class="pick-row"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-group">
-        <h3 data-es="Arroz y frijoles">Rice and beans</h3>
-        <div class="guisos-grid">
-          <div class="guiso" data-item="arroz">
-            <h3 data-es="Arroz rojo">Mexican rice</h3>
-            <p data-es="Arroz rojo de la casa. Cuenta como un guiso.">House red rice. Counts as one pick.</p>
-            <div class="pick-row"></div>
-          </div>
-          <div class="guiso" data-item="frijoles">
-            <h3 data-es="Frijoles">Beans</h3>
-            <p data-es="Frijoles de la casa. Cuentan como un guiso.">House beans. Counts as one pick.</p>
-            <div class="pick-row"></div>
-          </div>
-        </div>
-      </div>
+      <p class="photo-note" data-es="Fotos de muestra. Las cambiamos por fotos de la cocina de Los Amores de Julia.">Sample photos. We will swap in photos from the Los Amores de Julia kitchen.</p>
 
       <p class="menu-note" data-es="¿Alergias, invitados vegetarianos o algo especial? Avísanos al cotizar y lo platicamos.">Allergies, vegetarian guests, or something special in mind? Tell us when you ask for a quote and we'll talk it through.</p>
     </div>
@@ -773,6 +749,7 @@
     <span>© <span id="year"></span> Los Amores de Julia Catering</span>
     <span data-es="Restaurante mexicano del Chef Misael Guerrero">Mexican restaurant by Chef Misael Guerrero</span>
   </div>
+  <div class="wrap photo-credits"><span data-es="Fotos de guisos, de Wikimedia Commons:">Guiso photos from Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:TeG_lengua_taco.jpg" rel="noopener" target="_blank">Lengua</a> by RightCowLeftCoast (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Plato_de_birria.jpg" rel="noopener" target="_blank">Birria</a> by Equipo 9mkt (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" rel="noopener" target="_blank">Costillas</a> by ProtoplasmaKid (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Chicharr%C3%B3n_en_salsa_verde.jpg" rel="noopener" target="_blank">Chicharrón</a> by Wotancito (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Pollo_Mole_Negro_Restaurante_Terranova.jpg" rel="noopener" target="_blank">Mole negro</a> by StellarD (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" rel="noopener" target="_blank">Frijoles puercos</a> by ProtoplasmaKid (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Mexican_rice_and_beans.jpg" rel="noopener" target="_blank">Arroz rojo</a> by Maryam S. (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>)</div>
 </footer>
 
 <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>
@@ -916,19 +893,13 @@ $('#quick-form').addEventListener('submit', (e) => {
 /* ---------- guisos picker: up to 6 picks (rice and beans count). No payment: it goes with the quote request. ---------- */
 const MAX = 6;
 const ITEMS = {
-  'mole': { en: 'Pollo en mole', es: 'Pollo en mole' },
-  'tinga': { en: 'Tinga de pollo', es: 'Tinga de pollo' },
-  'cochinita': { en: 'Cochinita pibil', es: 'Cochinita pibil' },
-  'chicharron': { en: 'Chicharrón en salsa verde', es: 'Chicharrón en salsa verde' },
-  'chile-verde': { en: 'Chile verde', es: 'Chile verde' },
-  'bistec': { en: 'Bistec en salsa roja', es: 'Bistec en salsa roja' },
-  'picadillo': { en: 'Picadillo', es: 'Picadillo' },
-  'papas-chorizo': { en: 'Papas con chorizo', es: 'Papas con chorizo' },
-  'rajas': { en: 'Rajas con crema', es: 'Rajas con crema' },
-  'calabacitas': { en: 'Calabacitas', es: 'Calabacitas' },
-  'nopales': { en: 'Nopales en salsa', es: 'Nopales en salsa' },
-  'arroz': { en: 'Mexican rice', es: 'Arroz rojo' },
-  'frijoles': { en: 'Beans', es: 'Frijoles' }
+  'lengua': { en: 'Lengua de res en salsa verde', es: 'Lengua de res en salsa verde' },
+  'birria': { en: 'Birria', es: 'Birria' },
+  'costillas': { en: 'Costillas de res en salsa verde', es: 'Costillas de res en salsa verde' },
+  'chicharron': { en: 'Chicharrón de puerco en salsa chipotle', es: 'Chicharrón de puerco en salsa chipotle' },
+  'mole': { en: 'Pollo en mole negro', es: 'Pollo en mole negro' },
+  'frijoles': { en: 'Frijoles puercos', es: 'Frijoles puercos' },
+  'arroz': { en: 'Red rice', es: 'Arroz rojo' }
 };
 let picks = [];
 try { picks = JSON.parse(localStorage.getItem('ladj-guisos') || '[]') || []; } catch (e) { picks = []; }
@@ -939,23 +910,34 @@ const countText = () => T(picks.length + ' of ' + MAX + ' picked', picks.length 
 const TORT_LINE = () => T('Handmade tortillas: included', 'Tortillas hechas a mano: incluidas');
 
 function save() { try { localStorage.setItem('ladj-guisos', JSON.stringify(picks)); } catch (e) {} renderCart(); }
+let toastTimer;
+function toast(msg) {
+  const t = $('#pick-toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
 function toggle(id) {
   const i = picks.indexOf(id);
-  if (i >= 0) picks.splice(i, 1); else if (picks.length < MAX) picks.push(id);
+  if (i >= 0) picks.splice(i, 1);
+  else if (picks.length < MAX) {
+    picks.push(id);
+    const h = $('#hearts'); h.classList.remove('bump'); void h.offsetWidth; h.classList.add('bump');
+    if (picks.length === MAX) toast(T('All 6 picked! Tap one to swap it.', '¡Ya tienes tus 6! Toca uno para cambiarlo.'));
+  } else { toast(T('You have 6. Tap a picked one to remove it first.', 'Ya tienes 6. Quita uno primero.')); return; }
   save();
 }
 
 function renderCart() {
   const full = picks.length >= MAX;
-  document.querySelectorAll('.guiso[data-item]').forEach((d) => {
-    const id = d.dataset.item, on = picks.includes(id);
+  document.querySelectorAll('.guiso[data-pick]').forEach((d) => {
+    const on = picks.includes(d.dataset.pick);
     d.classList.toggle('picked', on);
-    const row = d.querySelector('.pick-row');
-    row.innerHTML = '<button type="button" class="pick-btn" data-pick="' + id + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' +
-      (on ? T('✓ Picked', '✓ Elegido') : full ? T('6 picked', 'Ya tienes 6') : T('+ Pick', '+ Escoger')) + '</button>';
+    d.classList.toggle('full', full);
+    d.setAttribute('aria-pressed', on);
+    d.querySelector('.g-cta').textContent = on ? T('✓ Picked · tap to remove', '✓ Elegido · toca para quitar') : full ? T('6 picked', 'Ya tienes 6') : T('+ Tap to pick', '+ Toca para escoger');
   });
+  $('#pick-chips').innerHTML = picks.map((k) => '<button type="button" class="chip" data-remove="' + k + '" aria-label="' + T('Remove ', 'Quitar ') + itemName(k) + '">' + itemName(k) + '<b aria-hidden="true">×</b></button>').join('');
   $('#hearts').innerHTML = Array.from({ length: MAX }, (_, i) => '<span' + (i < picks.length ? ' class="on"' : '') + '>♥</span>').join('');
-  $('#pick-text').textContent = countText() + (full ? T(' · remove one to swap', ' · quita uno para cambiar') : '');
+  $('#pick-text').textContent = picks.length ? countText() + (full ? T(' · tap one to swap', ' · toca uno para cambiar') : '') : T('Tap a guiso to pick it · up to 6', 'Toca un guiso para escogerlo · hasta 6');
   $('#cart-count').textContent = picks.length + '/' + MAX;
   $('#cart-bar').hidden = !picks.length;
   $('#cart-empty').hidden = !!picks.length;

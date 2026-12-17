@@ -47,12 +47,14 @@ Everything below is draft content to confirm or replace:
 Bookings go straight onto a Google Calendar through a free appointment schedule.
 It has to be made on a computer, not the phone app.
 
-1. On a computer, open Google Calendar → **Create** → **Appointment schedule**.
+1. On a computer, make the calendar first: in Google Calendar, next to **Other calendars**
+   click **+** → **Create new calendar**, name it "El Riqui Catering", time zone Pacific → **Create calendar**.
+   Then go back to Google Calendar → **Create** → **Appointment schedule**.
 2. Title: "El Riqui Catering". Duration: custom, for example 3 hours per event.
    Set the days and hours the trailer can work, a minimum lead time
    (for example 7 days) and **Maximum bookings per day: 1**.
-3. Under **Calendars**, pick the calendar the bookings should go on and tick
-   **Check calendars for availability** so busy days are hidden.
+3. Under **Calendars**, pick **El Riqui Catering** for the bookings, and under
+   **Check calendars for availability** tick both it and your main calendar so busy days are hidden.
 4. Location: **In-person meeting**. Booking form: add questions for event address,
    number of guests, type of event and package. Tick **Require email verification**.
 5. Save, then **Share** → copy the booking page link and paste it into

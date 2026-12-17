@@ -1,8 +1,8 @@
 # Los Amores de Julia Catering
 
 One-page catering site for Los Amores de Julia (Chef Misael Guerrero's Mexican restaurant).
-English and Spanish, no prices and no payment: customers add trays or a package to "My order"
-and send a quote request.
+English and Spanish, no prices and no payment: customers pick up to 6 guisos (rice and beans count
+as picks; handmade tortillas are included) and send a quote request.
 
 ## Fill in before it goes live
 
@@ -15,8 +15,8 @@ Open `index.html` and edit the `SITE` block near the bottom:
 
 Also confirm:
 
-- Which dishes go on the catering menu (taken from the restaurant's dinner menu) and the tray sizes.
-- The three sample packages (La Comida, La Fiesta, El Gran Amor) and what each includes.
+- The guisos list. It is a SAMPLE: edit the cards in the GUISOS section and the matching `ITEMS` list in the script.
+- Whether rice and beans are one pick together or one pick each (now: one each).
 - Whether catering is drop-off, or includes staff to serve.
 
 ## Photos and logo

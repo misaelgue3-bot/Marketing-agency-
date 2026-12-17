@@ -35,10 +35,10 @@ Everything below is draft content to confirm or replace:
 - [x] Name confirmed: **El Riqui**.
 - [ ] Make the Google Calendar booking page (steps below) and paste its link into `bookingUrl`.
 - [ ] Fill in the rest of the `SITE` block at the bottom of `index.html`
-      (phone, email, Instagram, restaurant link, service area).
-- [ ] Pick which restaurant dishes the trailer serves (menu section).
+      (phone, email, Instagram, restaurant link). Service area is set to the Inland Empire; change it if needed.
+- [ ] Check the menu: it lists El Riqui restaurant dishes; remove any the trailer won't serve.
 - [ ] Set the real **package** contents and guest sizes (and prices, if you want them shown).
-- [ ] Add real **photos** of the trailer and food in the three photo slots and, ideally, the hero.
+- [ ] Swap the three drawn photo tiles (and ideally the hero drawing) for real photos of the trailer and food.
 - [ ] Add the El Riqui logo file if the restaurant can share it.
 - [ ] Confirm the FAQ answers match how you actually operate.
 
@@ -67,11 +67,11 @@ and every "Get a quote" button becomes "Book your date".
 
 Open `index.html` in a browser, or run `npx serve el-ricky-catering`.
 
-## Domain (last step, needs the restaurant owner's OK)
+## Domain (last step)
 
 The site works on any static host (Render static site, Cloudflare Pages,
-Netlify, GitHub Pages). To put it on a subdomain of the restaurant's domain,
-for example `catering.mariscoselriqui.com`:
+Netlify, GitHub Pages). It can go on its own domain, or on a subdomain of the
+restaurant's domain, for example `catering.mariscoselriqui.com`:
 
 1. Deploy this folder to the static host and add the subdomain as a custom domain there.
 2. The host shows a DNS target. Whoever manages the restaurant's domain adds one

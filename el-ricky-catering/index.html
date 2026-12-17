@@ -163,12 +163,18 @@
   .two-lists ul { margin: 0; padding-left: 20px; color: var(--ink-soft); display: grid; gap: 6px; }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .photo {
-    aspect-ratio: 4 / 3; border: 2px dashed var(--ink); border-radius: 14px; background: var(--cream);
-    display: grid; place-items: center; text-align: center; padding: 14px;
-    font-size: .88rem; font-weight: 500; color: var(--ink-soft);
+    position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+    border: 2px solid var(--ink); background: var(--sun);
   }
-  .photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; background: linear-gradient(180deg, var(--lime) 0 62%, var(--teal) 62% 100%); }
+  .photo:nth-child(3) { background: var(--coral); }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo figcaption {
+    position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
+    background: var(--ink); color: var(--cream); font: 600 .78rem/1.3 var(--label), sans-serif;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
   @media (max-width: 860px) { .trailer-grid { grid-template-columns: 1fr; } }
 
   /* ---------- about ---------- */
@@ -470,11 +476,44 @@
           </div>
         </div>
       </div>
-      <!-- Photo slots: replace each .photo's text with <img src="photos/your-file.jpg" alt="..."> -->
+      <!-- Photo slots: drawings for now. To use a real photo, replace a tile's <svg> with
+           <img src="photos/your-file.jpg" alt="..."> and keep the caption. -->
       <div class="photos">
-        <div class="photo" data-es="Foto: el tráiler en un evento">Photo: the trailer at an event</div>
-        <div class="photo" data-es="Foto: el ceviche">Photo: the ceviche</div>
-        <div class="photo" data-es="Foto: sirviendo a invitados">Photo: serving guests</div>
+        <figure class="photo">
+          <svg viewBox="0 0 320 180" aria-hidden="true">
+            <circle cx="262" cy="40" r="20" fill="#FFE73B"/>
+            <rect x="60" y="62" width="170" height="78" rx="14" fill="#FFFFFF" stroke="#2A0D08" stroke-width="4"/>
+            <rect x="60" y="62" width="170" height="20" rx="10" fill="#DE0031" stroke="#2A0D08" stroke-width="4"/>
+            <rect x="88" y="92" width="96" height="32" rx="6" fill="#35A5BB" stroke="#2A0D08" stroke-width="4"/>
+            <path d="M84 92h104" stroke="#FFE73B" stroke-width="8"/>
+            <path d="M230 120h34" stroke="#2A0D08" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="104" cy="142" r="13" fill="#2A0D08"/><circle cx="104" cy="142" r="5" fill="#FFE73B"/>
+            <circle cx="190" cy="142" r="13" fill="#2A0D08"/><circle cx="190" cy="142" r="5" fill="#FFE73B"/>
+            <text x="145" y="77" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF">EL RIQUI</text>
+          </svg>
+          <figcaption data-es="El tráiler en tu evento">The trailer at your event</figcaption>
+        </figure>
+        <figure class="photo">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <ellipse cx="100" cy="78" rx="66" ry="18" fill="#FFFFFF" stroke="#2A0D08" stroke-width="4"/>
+            <path d="M34 78c4 36 30 52 66 52s62-16 66-52" fill="#FFFFFF" stroke="#2A0D08" stroke-width="4"/>
+            <circle cx="78" cy="74" r="7" fill="#DE0031"/><circle cx="96" cy="70" r="5" fill="#35A5BB"/>
+            <circle cx="114" cy="76" r="7" fill="#FFF7E8" stroke="#2A0D08" stroke-width="2"/>
+            <circle cx="128" cy="70" r="5" fill="#DE0031"/><circle cx="86" cy="82" r="4" fill="#006B90"/>
+            <path d="M140 58a18 18 0 0 1 30 14z" fill="#8BC34A" stroke="#2A0D08" stroke-width="3"/>
+          </svg>
+          <figcaption data-es="Ceviche hecho al momento">Ceviche made on the spot</figcaption>
+        </figure>
+        <figure class="photo">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <circle cx="100" cy="78" r="46" fill="#FFE73B" stroke="#2A0D08" stroke-width="4"/>
+            <circle cx="100" cy="78" r="34" fill="#FFF7E8"/>
+            <circle cx="88" cy="70" r="7" fill="#DE0031"/><circle cx="110" cy="66" r="6" fill="#35A5BB"/>
+            <circle cx="104" cy="88" r="7" fill="#006B90"/><circle cx="84" cy="90" r="5" fill="#DE0031"/>
+            <path d="M118 84a10 10 0 0 1 10 10" stroke="#2A0D08" stroke-width="3" fill="none"/>
+          </svg>
+          <figcaption data-es="Tostadas para tus invitados">Tostadas for your guests</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -486,7 +525,7 @@
         <div>
           <span class="eyebrow" style="color:var(--coral)" data-es="Nuestra historia">Our story</span>
           <h2 data-es="De la familia de El Riqui.">From the El Riqui family.</h2>
-          <p data-es="El Riqui es una marisquería inspirada en las carretas de mariscos de México, con sabor estilo Sinaloa. El Riqui Catering lleva esos mismos ceviches y aguachiles en un tráiler hasta tu evento.">El Riqui is a marisquería inspired by Mexico's street-side seafood carts, with Sinaloa-style flavor. El Riqui Catering brings the same ceviches and aguachiles to your event in a trailer.</p>
+          <p data-es="El Riqui es una marisquería inspirada en las carretas de mariscos de México, con sabor estilo Sinaloa. El Riqui Catering es un negocio familiar que lleva esos mismos ceviches y aguachiles en un tráiler hasta tu evento.">El Riqui is a marisquería inspired by Mexico's street-side seafood carts, with Sinaloa-style flavor. El Riqui Catering is a family business that brings the same ceviches and aguachiles to your event in a trailer.</p>
           <a class="btn ghost" id="restaurant-link" href="#" target="_blank" rel="noopener" hidden data-es="Visita el restaurante">Visit the restaurant</a>
         </div>
         <div class="stamp" aria-hidden="true">
@@ -621,10 +660,10 @@ const SITE = {
   whatsapp: '',       // digits only, with country code. Example: '15551234567'
   phone: '',          // as you want it displayed. Example: '(555) 123-4567'
   email: '',          // where quote requests go if there is no WhatsApp number
-  instagram: '',      // full link. Example: 'https://instagram.com/elrickycatering'
+  instagram: '',      // full link. Example: 'https://instagram.com/elriquicatering'
   restaurantUrl: '',  // the restaurant's website, for the "Visit the restaurant" button
-  serviceAreaEn: '',  // Example: 'We serve all of Phoenix and nearby cities.'
-  serviceAreaEs: ''   // Example: 'Servimos todo Phoenix y ciudades cercanas.'
+  serviceAreaEn: 'We serve the Inland Empire and nearby cities. Tell us where your event is and we will confirm.',
+  serviceAreaEs: 'Servimos el Inland Empire y ciudades cercanas. Dinos dónde es tu evento y te confirmamos.'
 };
 
 const $ = (s) => document.querySelector(s);

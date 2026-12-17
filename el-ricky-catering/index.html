@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Ricky Catering — Ceviche trailer for your event</title>
+<meta name="description" content="Hire the El Ricky ceviche trailer for weddings, birthdays, quinceañeras and company events. Fresh ceviche made on site. Request a quote.">
+<meta property="og:title" content="El Ricky Catering — Ceviche trailer for your event">
+<meta property="og:description" content="Fresh ceviche made on site, served from our trailer at your party. Request a quote.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E6B6B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B9D531'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23F2F7C4'/%3E%3Cg stroke='%23B9D531' stroke-width='3'%3E%3Cpath d='M32 9v46M9 32h46M16 16l32 32M48 16L16 48'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF5E1;
+    --paper: #FFFBF2;
+    --ink: #10323A;
+    --ink-soft: #456168;
+    --teal: #0E6B6B;
+    --teal-deep: #0A4F52;
+    --lime: #B9D531;
+    --coral: #F4502F;
+    --sun: #FFC533;
+    --line: rgba(16, 50, 58, .16);
+    --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: .005em; }
+  h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+  h3 { font-size: 1.3rem; line-height: 1.15; }
+  p { margin: 0; }
+  .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+  section { padding: clamp(64px, 9vw, 112px) 0; }
+  .eyebrow {
+    display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--coral); margin-bottom: 14px;
+  }
+  .lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 56ch; margin-top: 16px; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font: 700 1rem/1 var(--body); text-decoration: none; cursor: pointer;
+    padding: 16px 26px; border-radius: 999px; border: 2px solid var(--ink);
+    background: var(--coral); color: #fff; box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .btn.small { padding: 11px 18px; font-size: .92rem; box-shadow: 3px 3px 0 var(--ink); }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20; background: rgba(255, 245, 225, .94);
+    backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink);
+  }
+  .nav { display: flex; align-items: center; gap: 22px; height: 68px; }
+  .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; margin-right: auto; }
+  .brand b { font: 400 1.55rem/1 var(--display); color: var(--teal); }
+  .brand span {
+    font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    background: var(--ink); color: var(--cream); padding: 4px 8px; border-radius: 4px;
+    transform: translateY(-3px);
+  }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { text-decoration: none; font-weight: 500; font-size: .95rem; }
+  .nav-links a:hover { color: var(--coral); }
+  .lang {
+    display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper);
+  }
+  .lang button {
+    font: 700 .8rem/1 var(--body); padding: 8px 11px; border: 0; background: none; color: var(--ink); cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+  @media (max-width: 480px) { .nav { gap: 10px; } .nav .btn { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(40px, 6vw, 72px) 0 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(2.7rem, 7.4vw, 5.2rem); }
+  .hero h1 em { font-style: normal; color: var(--coral); }
+  .hero .lede { font-size: 1.2rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-weight: 500; font-size: .95rem; }
+  .ticks li::before { content: "✓"; color: var(--teal); font-weight: 700; margin-right: 7px; }
+  .hero-art { position: relative; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { width: 100%; max-width: 520px; margin-inline: auto; } }
+
+  .ticker {
+    margin-top: clamp(36px, 5vw, 60px); background: var(--ink); color: var(--cream);
+    border-block: 2px solid var(--ink); overflow: hidden; white-space: nowrap;
+  }
+  .ticker-track { display: inline-flex; animation: slide 30s linear infinite; }
+  .ticker span { font: 400 1.05rem/1 var(--display); padding: 15px 0; letter-spacing: .04em; }
+  .ticker span::after { content: "✺"; color: var(--lime); margin: 0 22px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; }
+  }
+
+  /* ---------- how it works ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; counter-reset: step; }
+  .step {
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 28px 24px 26px;
+    counter-increment: step; position: relative;
+  }
+  .step::before {
+    content: counter(step); font: 400 1.5rem/52px var(--display); width: 52px; height: 52px; text-align: center;
+    background: var(--lime); border: 2px solid var(--ink); border-radius: 50%; display: block; margin-bottom: 18px;
+  }
+  .step p { color: var(--ink-soft); margin-top: 8px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- menu ---------- */
+  .menu { background: var(--teal); color: var(--cream); }
+  .menu .eyebrow { color: var(--sun); }
+  .menu .lede { color: rgba(255, 245, 225, .82); }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 2px solid rgba(255, 245, 225, .35); }
+  .dish { padding: 26px 24px 28px 0; border-bottom: 2px solid rgba(255, 245, 225, .35); }
+  .dish:not(:nth-child(3n+1)) { padding-left: 24px; border-left: 2px solid rgba(255, 245, 225, .35); }
+  .dish h3 { color: var(--sun); }
+  .dish p { margin-top: 8px; color: rgba(255, 245, 225, .86); font-size: .98rem; }
+  .menu-note { margin-top: 26px; font-size: .95rem; color: rgba(255, 245, 225, .8); }
+  @media (max-width: 860px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .dish, .dish:not(:nth-child(3n+1)) { padding: 22px 0; border-left: 0; }
+  }
+
+  /* ---------- packages ---------- */
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; align-items: stretch; }
+  .pack {
+    background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 30px 26px;
+    display: flex; flex-direction: column; box-shadow: 6px 6px 0 var(--ink);
+  }
+  .pack.featured { background: var(--sun); }
+  .pack .size { font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-deep); }
+  .pack h3 { font-size: 1.75rem; margin-top: 6px; }
+  .pack ul { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; gap: 9px; }
+  .pack li { padding-left: 24px; position: relative; }
+  .pack li::before { content: ""; position: absolute; left: 0; top: .55em; width: 11px; height: 11px; border-radius: 50%; background: var(--coral); border: 2px solid var(--ink); }
+  .pack .btn { margin-top: auto; }
+  @media (max-width: 860px) { .packs { grid-template-columns: 1fr; } }
+
+  /* ---------- trailer / photos ---------- */
+  .trailer { background: var(--paper); border-block: 2px solid var(--ink); }
+  .trailer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .two-lists { display: grid; gap: 26px; margin-top: 30px; }
+  .two-lists h3 { margin-bottom: 10px; }
+  .two-lists ul { margin: 0; padding-left: 20px; color: var(--ink-soft); display: grid; gap: 6px; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .photo {
+    aspect-ratio: 4 / 3; border: 2px dashed var(--ink); border-radius: 14px; background: var(--cream);
+    display: grid; place-items: center; text-align: center; padding: 14px;
+    font-size: .88rem; font-weight: 500; color: var(--ink-soft);
+  }
+  .photo:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  @media (max-width: 860px) { .trailer-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- about ---------- */
+  .about-card {
+    background: var(--lime); border: 2px solid var(--ink); border-radius: 24px;
+    padding: clamp(30px, 5vw, 56px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center;
+  }
+  .about-card p { margin-top: 16px; max-width: 54ch; }
+  .about-card .btn { margin-top: 26px; }
+  .stamp {
+    justify-self: center; width: min(240px, 100%); aspect-ratio: 1; border-radius: 50%;
+    border: 3px solid var(--ink); background: var(--cream); display: grid; place-items: center; text-align: center;
+    transform: rotate(-8deg); box-shadow: 6px 6px 0 var(--ink); padding: 20px;
+  }
+  .stamp b { font: 400 2rem/1 var(--display); color: var(--teal); display: block; }
+  .stamp small { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .7rem; display: block; margin-top: 8px; }
+  @media (max-width: 760px) { .about-card { grid-template-columns: 1fr; } }
+
+  /* ---------- faq ---------- */
+  .faq-list { margin-top: 36px; border-top: 2px solid var(--ink); max-width: 820px; }
+  details { border-bottom: 2px solid var(--ink); }
+  summary {
+    cursor: pointer; list-style: none; padding: 20px 44px 20px 0; position: relative;
+    font-weight: 700; font-size: 1.1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 400 1.6rem/1 var(--display); color: var(--coral); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 0 22px; color: var(--ink-soft); max-width: 66ch; }
+
+  /* ---------- quote ---------- */
+  .quote { background: var(--ink); color: var(--cream); }
+  .quote .eyebrow { color: var(--lime); }
+  .quote .lede { color: rgba(255, 245, 225, .8); }
+  .quote-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+  .direct { margin-top: 30px; display: grid; gap: 12px; justify-items: start; }
+  .direct a { font-weight: 700; text-decoration-color: var(--lime); text-underline-offset: 4px; }
+  form {
+    background: var(--paper); color: var(--ink); border-radius: 20px; padding: clamp(22px, 3.5vw, 34px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 2px solid var(--cream); box-shadow: 8px 8px 0 var(--coral);
+  }
+  .field { display: grid; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-weight: 700; font-size: .9rem; }
+  input, select, textarea {
+    font: 400 1rem/1.3 var(--body); color: var(--ink); background: #fff; width: 100%;
+    border: 2px solid var(--ink); border-radius: 10px; padding: 13px 14px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  form .btn { grid-column: 1 / -1; width: 100%; }
+  .form-note { grid-column: 1 / -1; font-size: .88rem; color: var(--ink-soft); text-align: center; }
+  .form-msg { grid-column: 1 / -1; background: var(--sun); border: 2px solid var(--ink); border-radius: 10px; padding: 12px 14px; font-weight: 500; font-size: .95rem; }
+  @media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+
+  footer { background: var(--ink); color: rgba(255, 245, 225, .75); border-top: 2px solid rgba(255, 245, 225, .2); padding: 28px 0 40px; font-size: .92rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; }
+  .foot a { color: var(--cream); }
+
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); display: grid; place-items: center;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     EL RICKY CATERING — one-page site
+     Edit your contact details in the SITE block at the bottom of this file.
+     Every text has English in the HTML and Spanish in its data-es attribute.
+     ===================================================================== -->
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="El Ricky Catering">
+      <b>El Ricky</b><span>Catering</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how" data-es="Cómo funciona">How it works</a>
+      <a href="#menu" data-es="Menú">Menu</a>
+      <a href="#packages" data-es="Paquetes">Packages</a>
+      <a href="#trailer" data-es="El tráiler">The trailer</a>
+      <a href="#faq" data-es="Preguntas">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="btn small" href="#quote" data-es="Cotizar">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ---------- HERO ---------- -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-es="Tráiler de ceviche para eventos">Ceviche trailer for events</span>
+        <h1 data-es="Ceviche fresco, <em>directo a tu fiesta.</em>">Fresh ceviche, <em>rolled up to your party.</em></h1>
+        <p class="lede" data-es="El Ricky llega a tu evento con su tráiler de ceviche. Lo preparamos ahí mismo, lo servimos a tus invitados y lo dejamos todo limpio. Tú solo disfruta.">El Ricky pulls up to your event with our ceviche trailer. We make it fresh on the spot, serve your guests, and clean up after. You just enjoy the party.</p>
+        <div class="cta-row">
+          <a class="btn" href="#quote" data-es="Cotiza tu evento">Get a quote for your event</a>
+          <a class="btn ghost" href="#menu" data-es="Ver el menú">See the menu</a>
+        </div>
+        <ul class="ticks">
+          <li data-es="Preparado en el momento">Made fresh on site</li>
+          <li data-es="Nosotros servimos">We serve your guests</li>
+          <li data-es="Receta de la casa">The house recipe</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <!-- Illustration placeholder: swap for a real photo of the trailer when you have one -->
+        <svg viewBox="0 0 560 440" role="img">
+          <circle cx="430" cy="110" r="78" fill="#B9D531" stroke="#10323A" stroke-width="3"/>
+          <circle cx="430" cy="110" r="60" fill="#F2F7C4" stroke="#10323A" stroke-width="2"/>
+          <g stroke="#B9D531" stroke-width="5" stroke-linecap="round">
+            <path d="M430 54v112M374 110h112M390 70l80 80M470 70l-80 80"/>
+          </g>
+          <path d="M30 96 Q150 136 280 100 T530 96" fill="none" stroke="#10323A" stroke-width="2.5"/>
+          <g stroke="#10323A" stroke-width="2">
+            <circle cx="78" cy="118" r="9" fill="#FFC533"/><circle cx="140" cy="130" r="9" fill="#F4502F"/>
+            <circle cx="205" cy="127" r="9" fill="#FFC533"/><circle cx="268" cy="112" r="9" fill="#0E6B6B"/>
+            <circle cx="330" cy="100" r="9" fill="#F4502F"/>
+          </g>
+          <ellipse cx="270" cy="392" rx="240" ry="14" fill="#10323A" opacity=".14"/>
+          <path d="M448 318h70" stroke="#10323A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M518 318v52" stroke="#10323A" stroke-width="6" stroke-linecap="round"/>
+          <rect x="70" y="170" width="380" height="180" rx="26" fill="#0E6B6B" stroke="#10323A" stroke-width="4"/>
+          <rect x="70" y="296" width="380" height="54" rx="0" fill="#0A4F52"/>
+          <path d="M70 296h380" stroke="#10323A" stroke-width="4"/>
+          <rect x="70" y="170" width="380" height="180" rx="26" fill="none" stroke="#10323A" stroke-width="4"/>
+          <rect x="112" y="218" width="216" height="74" rx="6" fill="#FFF5E1" stroke="#10323A" stroke-width="4"/>
+          <rect x="100" y="288" width="240" height="14" rx="4" fill="#FFC533" stroke="#10323A" stroke-width="3"/>
+          <g stroke="#10323A" stroke-width="3">
+            <path d="M96 222l14-44h220l14 44z" fill="#FFF5E1"/>
+            <path d="M118.600 178l-9 44h31.500l5-44z" fill="#F4502F"/>
+            <path d="M173.600 178l-1 44h31.500l-3-44z" fill="#F4502F"/>
+            <path d="M228.600 178l5 44h31.500l-9-44z" fill="#F4502F"/>
+            <path d="M283.600 178l11 44h31.500l-15-44z" fill="#F4502F"/>
+          </g>
+          <g stroke="#10323A" stroke-width="3">
+            <path d="M150 288a26 14 0 0 0 52 0z" fill="#F4502F"/>
+            <path d="M232 288a26 14 0 0 0 52 0z" fill="#B9D531"/>
+            <circle cx="168" cy="278" r="7" fill="#FFC533"/><circle cx="184" cy="276" r="7" fill="#FFF5E1"/>
+            <circle cx="250" cy="278" r="7" fill="#FFF5E1"/><circle cx="266" cy="276" r="7" fill="#F4502F"/>
+          </g>
+          <rect x="362" y="214" width="62" height="132" rx="8" fill="#FFC533" stroke="#10323A" stroke-width="4"/>
+          <circle cx="376" cy="284" r="4" fill="#10323A"/>
+          <text x="260" y="336" text-anchor="middle" font-family="'Bowlby One','Arial Black',sans-serif" font-size="27" fill="#FFF5E1" letter-spacing="2">EL RICKY</text>
+          <g stroke="#10323A" stroke-width="4">
+            <circle cx="150" cy="362" r="30" fill="#10323A"/><circle cx="150" cy="362" r="12" fill="#FFF5E1"/>
+            <circle cx="232" cy="362" r="30" fill="#10323A"/><circle cx="232" cy="362" r="12" fill="#FFF5E1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span data-es="Bodas">Weddings</span><span data-es="Cumpleaños">Birthdays</span><span>Quinceañeras</span><span data-es="Eventos de empresa">Company events</span><span data-es="Bautizos">Baptisms</span><span data-es="Graduaciones">Graduations</span><span data-es="Fiestas en casa">Backyard parties</span>
+        <span data-es="Bodas">Weddings</span><span data-es="Cumpleaños">Birthdays</span><span>Quinceañeras</span><span data-es="Eventos de empresa">Company events</span><span data-es="Bautizos">Baptisms</span><span data-es="Graduaciones">Graduations</span><span data-es="Fiestas en casa">Backyard parties</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- HOW IT WORKS ---------- -->
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow" data-es="Cómo funciona">How it works</span>
+      <h2 data-es="Tres pasos y listo.">Three steps. That's it.</h2>
+      <div class="steps">
+        <div class="step">
+          <h3 data-es="Cuéntanos de tu evento">Tell us about your event</h3>
+          <p data-es="Fecha, lugar y cuántos invitados. Te respondemos con una cotización clara.">Date, place, and how many guests. We reply with a clear quote.</p>
+        </div>
+        <div class="step">
+          <h3 data-es="Arma tu menú">Pick your menu</h3>
+          <p data-es="Elige tus ceviches y extras. Te ayudamos a calcular cuánto necesitas.">Choose your ceviches and extras. We help you figure out how much you need.</p>
+        </div>
+        <div class="step">
+          <h3 data-es="Llegamos y servimos">We roll up and serve</h3>
+          <p data-es="Llegamos antes, preparamos todo fresco, servimos a tus invitados y limpiamos.">We arrive early, prep everything fresh, serve your guests, and clean up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- MENU (SAMPLE — replace with the real catering menu) ---------- -->
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <span class="eyebrow" data-es="El menú">The menu</span>
+      <h2 data-es="Hecho fresco, frente a tus invitados.">Made fresh, right in front of your guests.</h2>
+      <p class="lede" data-es="Elige los que más te gusten. Armamos el menú a la medida de tu evento.">Pick your favorites. We build the menu around your event.</p>
+      <div class="menu-grid">
+        <div class="dish">
+          <h3 data-es="Ceviche de camarón">Shrimp ceviche</h3>
+          <p data-es="Camarón curtido en limón con tomate, cebolla, pepino y cilantro.">Shrimp cured in lime with tomato, onion, cucumber, and cilantro.</p>
+        </div>
+        <div class="dish">
+          <h3 data-es="Ceviche de pescado">Fish ceviche</h3>
+          <p data-es="Pescado fresco finamente picado, limón y verdura crujiente.">Finely chopped fresh fish, lime, and crisp vegetables.</p>
+        </div>
+        <div class="dish">
+          <h3 data-es="Ceviche mixto">Mixed ceviche</h3>
+          <p data-es="Camarón y pescado juntos, para los que quieren de todo.">Shrimp and fish together, for guests who want a bit of everything.</p>
+        </div>
+        <div class="dish">
+          <h3>Aguachile</h3>
+          <p data-es="Camarón en salsa de limón y chile, con pepino y cebolla morada. Picosito.">Shrimp in a lime and chile sauce with cucumber and red onion. It has a kick.</p>
+        </div>
+        <div class="dish">
+          <h3 data-es="Tostadas y totopos">Tostadas and chips</h3>
+          <p data-es="Servido en tostada o en vaso, con salsas y limones al lado.">Served on a tostada or in a cup, with salsas and limes on the side.</p>
+        </div>
+        <div class="dish">
+          <h3>Aguas frescas</h3>
+          <p data-es="Bebidas frescas de la casa para acompañar.">House-made cold drinks to go with it.</p>
+        </div>
+      </div>
+      <p class="menu-note" data-es="¿Alergias o invitados que no comen mariscos? Avísanos al cotizar y lo platicamos.">Allergies, or guests who don't eat seafood? Tell us when you ask for a quote and we'll talk it through.</p>
+    </div>
+  </section>
+
+  <!-- ---------- PACKAGES (SAMPLE sizes — set your own; prices are quoted, not listed) ---------- -->
+  <section id="packages">
+    <div class="wrap">
+      <span class="eyebrow" data-es="Paquetes">Packages</span>
+      <h2 data-es="Un paquete para cada fiesta.">A package for every party.</h2>
+      <p class="lede" data-es="El precio depende de la fecha, el lugar y el menú. Pide tu cotización, sin compromiso.">Pricing depends on your date, location, and menu. Ask for a quote, no commitment.</p>
+      <div class="packs">
+        <article class="pack">
+          <span class="size" data-es="Reuniones chicas">Small gatherings</span>
+          <h3>La Fiestita</h3>
+          <ul>
+            <li data-es="Dos ceviches a elegir">Two ceviches of your choice</li>
+            <li data-es="Tostadas, salsas y limones">Tostadas, salsas, and limes</li>
+            <li data-es="Servicio desde el tráiler">Service from the trailer</li>
+          </ul>
+          <a class="btn ghost" href="#quote" data-pack="La Fiestita" data-es="Cotizar este">Quote this one</a>
+        </article>
+        <article class="pack featured">
+          <span class="size" data-es="La más pedida">Most popular</span>
+          <h3>La Pachanga</h3>
+          <ul>
+            <li data-es="Tres ceviches a elegir">Three ceviches of your choice</li>
+            <li data-es="Aguachile incluido">Aguachile included</li>
+            <li data-es="Tostadas, salsas y limones">Tostadas, salsas, and limes</li>
+            <li data-es="Aguas frescas">Aguas frescas</li>
+          </ul>
+          <a class="btn" href="#quote" data-pack="La Pachanga" data-es="Cotizar este">Quote this one</a>
+        </article>
+        <article class="pack">
+          <span class="size" data-es="Eventos grandes">Big events</span>
+          <h3>El Fiestón</h3>
+          <ul>
+            <li data-es="Menú completo">The full menu</li>
+            <li data-es="Más personal para servir">Extra staff to serve</li>
+            <li data-es="Menú a la medida">Custom menu options</li>
+            <li data-es="Aguas frescas">Aguas frescas</li>
+          </ul>
+          <a class="btn ghost" href="#quote" data-pack="El Fiestón" data-es="Cotizar este">Quote this one</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- THE TRAILER ---------- -->
+  <section id="trailer" class="trailer">
+    <div class="wrap trailer-grid">
+      <div>
+        <span class="eyebrow" data-es="El tráiler">The trailer</span>
+        <h2 data-es="Una cevichería sobre ruedas.">A cevichería on wheels.</h2>
+        <p class="lede" data-es="Chiquito, bonito y con todo lo necesario para servir ceviche fresco donde sea tu fiesta.">Small, good-looking, and fully set up to serve fresh ceviche wherever your party is.</p>
+        <div class="two-lists">
+          <div>
+            <h3 data-es="Nosotros llevamos">What we bring</h3>
+            <ul>
+              <li data-es="El tráiler y todo el equipo">The trailer and all the equipment</li>
+              <li data-es="Ingredientes frescos, en hielo">Fresh ingredients, kept on ice</li>
+              <li data-es="Platos, servilletas y cubiertos">Plates, napkins, and utensils</li>
+              <li data-es="Personal para preparar y servir">Staff to prep and serve</li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-es="Tú solo necesitas">What you need</h3>
+            <ul>
+              <li data-es="Un lugar plano donde estacionar el tráiler">A flat spot to park the trailer</li>
+              <li data-es="Acceso para llegar y montar antes del evento">Access so we can arrive and set up before the event</li>
+              <li data-es="Los detalles de espacio los confirmamos al reservar">We confirm the space details when you book</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Photo slots: replace each .photo's text with <img src="photos/your-file.jpg" alt="..."> -->
+      <div class="photos">
+        <div class="photo" data-es="Foto: el tráiler en un evento">Photo: the trailer at an event</div>
+        <div class="photo" data-es="Foto: el ceviche">Photo: the ceviche</div>
+        <div class="photo" data-es="Foto: sirviendo a invitados">Photo: serving guests</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- ABOUT ---------- -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-card">
+        <div>
+          <span class="eyebrow" style="color:var(--teal-deep)" data-es="Nuestra historia">Our story</span>
+          <h2 data-es="De la familia de El Ricky.">From the El Ricky family.</h2>
+          <p data-es="El Ricky Catering nace del restaurante El Ricky. Es el mismo ceviche de la casa, ahora en un tráiler que llega hasta tu evento.">El Ricky Catering comes from El Ricky, the restaurant. It's the same house ceviche, now in a trailer that comes to your event.</p>
+          <a class="btn ghost" id="restaurant-link" href="#" target="_blank" rel="noopener" hidden data-es="Visita el restaurante">Visit the restaurant</a>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <div><b>El Ricky</b><small data-es="Ceviche de la casa">House ceviche</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- FAQ ---------- -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow" data-es="Preguntas frecuentes">Questions</span>
+      <h2 data-es="Lo que más nos preguntan.">What people ask us.</h2>
+      <div class="faq-list">
+        <details>
+          <summary data-es="¿Hasta dónde llegan?">How far do you travel?</summary>
+          <p><span id="area-text" data-es="Dinos dónde es tu evento y te confirmamos si llegamos.">Tell us where your event is and we'll confirm whether we can get there.</span></p>
+        </details>
+        <details>
+          <summary data-es="¿Con cuánto tiempo debo reservar?">How far ahead should I book?</summary>
+          <p data-es="Entre más pronto, mejor, sobre todo para fines de semana. Escríbenos con tu fecha y te decimos si está libre.">The sooner the better, especially for weekends. Send us your date and we'll tell you if it's open.</p>
+        </details>
+        <details>
+          <summary data-es="¿Cuánto cuesta?">How much does it cost?</summary>
+          <p data-es="Depende del número de invitados, el menú y el lugar. Llena la cotización y te mandamos un precio claro, sin compromiso.">It depends on the number of guests, the menu, and the location. Fill out the quote form and we'll send a clear price, no commitment.</p>
+        </details>
+        <details>
+          <summary data-es="¿Y si mis invitados tienen alergias?">What if my guests have allergies?</summary>
+          <p data-es="Nuestro menú es de mariscos, así que todo se prepara cerca de camarón y pescado. Avísanos de cualquier alergia antes del evento.">Our menu is seafood, so everything is prepared around shrimp and fish. Let us know about any allergy before the event.</p>
+        </details>
+        <details>
+          <summary data-es="¿Qué pasa si llueve?">What happens if it rains?</summary>
+          <p data-es="Servimos desde el tráiler, así que una lluvia ligera no nos detiene. Si el clima se pone feo, lo platicamos contigo antes del evento.">We serve from the trailer, so light rain doesn't stop us. If the weather turns bad, we'll talk it over with you before the event.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- QUOTE ---------- -->
+  <section id="quote" class="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <span class="eyebrow" data-es="Cotiza tu evento">Get a quote</span>
+        <h2 data-es="Cuéntanos de tu fiesta.">Tell us about your party.</h2>
+        <p class="lede" data-es="Llena el formulario y te respondemos con disponibilidad y precio.">Fill out the form and we'll get back to you with availability and a price.</p>
+        <div class="direct" id="direct" hidden>
+          <span data-es="¿Prefieres hablar directo?">Rather talk directly?</span>
+          <a id="phone-link" href="#" hidden></a>
+          <a id="email-link" href="#" hidden></a>
+          <a id="ig-link" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+        </div>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <div class="field">
+          <label for="f-name" data-es="Tu nombre">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone" data-es="Teléfono">Phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="f-date" data-es="Fecha del evento">Event date</label>
+          <input id="f-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="f-guests" data-es="Número de invitados">Number of guests</label>
+          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="f-type" data-es="Tipo de evento">Type of event</label>
+          <select id="f-type" name="type">
+            <option value="Wedding" data-es="Boda">Wedding</option>
+            <option value="Birthday" data-es="Cumpleaños">Birthday</option>
+            <option value="Quinceañera">Quinceañera</option>
+            <option value="Company event" data-es="Evento de empresa">Company event</option>
+            <option value="Other" data-es="Otro">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-pack" data-es="Paquete">Package</label>
+          <select id="f-pack" name="pack">
+            <option value="Not sure yet" data-es="Aún no sé">Not sure yet</option>
+            <option>La Fiestita</option>
+            <option>La Pachanga</option>
+            <option>El Fiestón</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-place" data-es="Ciudad o dirección del evento">City or address of the event</label>
+          <input id="f-place" name="place" autocomplete="street-address" required>
+        </div>
+        <div class="field full">
+          <label for="f-notes" data-es="Algo más que debamos saber (opcional)">Anything else we should know (optional)</label>
+          <textarea id="f-notes" name="notes"></textarea>
+        </div>
+        <p class="form-msg" id="form-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="submit-btn" data-es="Enviar cotización">Send my quote request</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> El Ricky Catering</span>
+    <span data-es="Tráiler de ceviche para eventos">Ceviche trailer for events</span>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.300 8.700 3.300 15.700c0 2.300.6 4.400 1.700 6.300L3 29l7.200-1.900c1.800 1 3.800 1.500 5.800 1.500 7 0 12.700-5.700 12.700-12.800C28.700 8.700 23 3 16 3zm0 23.300c-1.800 0-3.600-.5-5.200-1.400l-.4-.2-4.200 1.100 1.100-4.100-.3-.4a10.500 10.500 0 1 1 9 5zm5.800-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.2-.4.2-.7.1-1.900-.9-3.100-1.700-4.300-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5-.1-.2-.7-1.700-1-2.300-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.300-1.100 1-1.100 2.500s1.100 2.900 1.200 3.100c.2.2 2.200 3.300 5.300 4.600 2 .8 2.700.9 3.700.8.6-.1 1.900-.8 2.100-1.500.3-.7.3-1.400.2-1.500-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+/* =====================================================================
+   SITE SETTINGS — fill these in. Anything left empty is hidden on the page.
+   ===================================================================== */
+const SITE = {
+  whatsapp: '',       // digits only, with country code. Example: '15551234567'
+  phone: '',          // as you want it displayed. Example: '(555) 123-4567'
+  email: '',          // where quote requests go if there is no WhatsApp number
+  instagram: '',      // full link. Example: 'https://instagram.com/elrickycatering'
+  restaurantUrl: '',  // the restaurant's website, for the "Visit the restaurant" button
+  serviceAreaEn: '',  // Example: 'We serve all of Phoenix and nearby cities.'
+  serviceAreaEs: ''   // Example: 'Servimos todo Phoenix y ciudades cercanas.'
+};
+
+const $ = (s) => document.querySelector(s);
+let lang = 'en';
+
+/* ---------- language toggle ---------- */
+const translatable = [...document.querySelectorAll('[data-es]')];
+translatable.forEach((el) => { el.dataset.en = el.innerHTML; });
+
+function setLang(next) {
+  lang = next === 'es' ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  translatable.forEach((el) => { el.innerHTML = el.dataset[lang]; });
+  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.title = lang === 'es'
+    ? 'El Ricky Catering — Tráiler de ceviche para tu evento'
+    : 'El Ricky Catering — Ceviche trailer for your event';
+  const area = lang === 'es' ? SITE.serviceAreaEs : SITE.serviceAreaEn;
+  if (area) $('#area-text').textContent = area;
+  $('#form-note').textContent = SITE.whatsapp
+    ? (lang === 'es' ? 'Se abre WhatsApp con tu mensaje listo para enviar.' : 'This opens WhatsApp with your message ready to send.')
+    : SITE.email
+      ? (lang === 'es' ? 'Se abre tu correo con el mensaje listo para enviar.' : 'This opens your email with the message ready to send.')
+      : '';
+  $('#form-msg').hidden = true;
+  try { localStorage.setItem('elricky-lang', lang); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* ---------- contact details ---------- */
+const waUrl = (text) => 'https://wa.me/' + SITE.whatsapp.replace(/\D/g, '') + (text ? '?text=' + encodeURIComponent(text) : '');
+if (SITE.whatsapp) { $('#wa-float').href = waUrl(''); $('#wa-float').hidden = false; }
+if (SITE.phone) { const a = $('#phone-link'); a.textContent = SITE.phone; a.href = 'tel:' + SITE.phone.replace(/[^\d+]/g, ''); a.hidden = false; }
+if (SITE.email) { const a = $('#email-link'); a.textContent = SITE.email; a.href = 'mailto:' + SITE.email; a.hidden = false; }
+if (SITE.instagram) { const a = $('#ig-link'); a.href = SITE.instagram; a.hidden = false; }
+if (SITE.phone || SITE.email || SITE.instagram) $('#direct').hidden = false;
+if (SITE.restaurantUrl) { const a = $('#restaurant-link'); a.href = SITE.restaurantUrl; a.hidden = false; }
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- quote form ---------- */
+const form = $('#quote-form');
+const today = new Date();
+$('#f-date').min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+document.querySelectorAll('[data-pack]').forEach((a) => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; }));
+
+function showMsg(en, es) { const m = $('#form-msg'); m.textContent = lang === 'es' ? es : en; m.hidden = false; }
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  $('#form-msg').hidden = true;
+  const bad = [...form.elements].find((el) => el.willValidate && !el.checkValidity());
+  if (bad) {
+    showMsg('Please fill in the highlighted field so we can quote your event.', 'Completa el campo marcado para poder cotizar tu evento.');
+    bad.focus();
+    return;
+  }
+  const v = Object.fromEntries(new FormData(form));
+  const optText = (id) => { const o = $(id).selectedOptions[0]; return o ? o.textContent : ''; };
+  const L = lang === 'es'
+    ? { hi: 'Hola El Ricky, quiero cotizar un evento:', name: 'Nombre', phone: 'Teléfono', date: 'Fecha', guests: 'Invitados', type: 'Evento', pack: 'Paquete', place: 'Lugar', notes: 'Notas' }
+    : { hi: 'Hi El Ricky, I would like a quote for an event:', name: 'Name', phone: 'Phone', date: 'Date', guests: 'Guests', type: 'Event', pack: 'Package', place: 'Location', notes: 'Notes' };
+  const lines = [
+    L.hi, '',
+    L.name + ': ' + v.name, L.phone + ': ' + v.phone, L.date + ': ' + v.date, L.guests + ': ' + v.guests,
+    L.type + ': ' + optText('#f-type'), L.pack + ': ' + optText('#f-pack'), L.place + ': ' + v.place
+  ];
+  if (v.notes.trim()) lines.push(L.notes + ': ' + v.notes.trim());
+  const text = lines.join('\n');
+
+  if (SITE.whatsapp) {
+    window.open(waUrl(text), '_blank', 'noopener');
+  } else if (SITE.email) {
+    const subject = (lang === 'es' ? 'Cotización de evento — ' : 'Event quote — ') + v.name;
+    window.location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  } else {
+    showMsg('Almost ready: the owner still needs to add a WhatsApp number or email to this site.', 'Casi listo: falta agregar un número de WhatsApp o correo a este sitio.');
+  }
+});
+
+/* ---------- start ---------- */
+let saved = null;
+try { saved = localStorage.getItem('elricky-lang'); } catch (e) {}
+setLang(saved || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'));
+</script>
+</body>
+</html>

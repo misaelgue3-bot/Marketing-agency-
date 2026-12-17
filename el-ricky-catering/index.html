@@ -191,6 +191,54 @@
     .dish, .dish:not(:nth-child(3n+1)) { padding: 22px 0; border-left: 0; }
   }
 
+
+  /* ---------- catering order cart ---------- */
+  .add-row { margin-top: 14px; }
+  .add-btn { font: 700 .95rem/1 var(--body); background: var(--sun); color: var(--coral); border: 2px solid var(--ink);
+    border-radius: 999px; padding: 11px 18px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; min-height: 44px; }
+  .add-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--paper); color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 999px; padding: 3px; box-shadow: 3px 3px 0 var(--ink); }
+  .stepper button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--coral); color: #fff;
+    font: 700 1.3rem/1 var(--body); cursor: pointer; }
+  .stepper output { min-width: 92px; text-align: center; font-weight: 700; font-size: .95rem; }
+  .pack .add-btn, .pack .stepper { margin-top: auto; align-self: flex-start; }
+  .pack .added-note { font-weight: 700; color: var(--coral); margin-top: 10px; }
+  .cart-bar { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 12px;
+    background: var(--coral); color: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 10px 12px 10px 18px;
+    box-shadow: 5px 5px 0 var(--ink); cursor: pointer; font: 700 1rem/1 var(--body); }
+  .cart-bar[hidden] { display: none; }
+  .cart-bar .count { background: var(--sun); color: var(--coral); border: 2px solid var(--ink); border-radius: 999px;
+    min-width: 30px; height: 30px; display: inline-grid; place-items: center; padding: 0 8px; }
+  .cart-bar .go { background: var(--sun); color: var(--coral); border-radius: 999px; padding: 9px 14px; border: 2px solid var(--ink); }
+  body.has-wa .cart-bar { bottom: 92px; }
+  @media (max-width: 600px) { .cart-bar { right: 16px; justify-content: space-between; } }
+  dialog.cart { border: 3px solid var(--ink); border-radius: 22px; padding: 0; width: min(520px, calc(100% - 24px));
+    max-height: calc(100dvh - 40px); background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 var(--coral); }
+  dialog.cart::backdrop { background: rgba(11, 42, 58, .55); }
+  @media (max-width: 600px) {
+    dialog.cart { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; border-bottom: 0; box-shadow: none; }
+  }
+  .cart-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px;
+    border-bottom: 2px dashed rgba(11, 42, 58, .25); }
+  .cart-head h3 { font: 400 1.6rem/1 var(--retro); color: var(--coral); }
+  .cart-close { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font: 700 1.3rem/1 var(--body); cursor: pointer; }
+  .cart-body { padding: 14px 20px 20px; display: grid; gap: 14px; }
+  .cart-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cart-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .cart-list .name { font-weight: 700; }
+  .cart-empty { color: var(--ink-soft); }
+  .cart-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cart-fields label { display: block; font: 400 1.2rem/1.1 var(--script); color: var(--coral); margin: 0 0 6px 2px; }
+  .cart-fields > div { min-width: 0; }
+  .cart-note { font-size: .88rem; color: var(--ink-soft); }
+  .cart-body .btn { width: 100%; }
+  .order-box { grid-column: 1 / -1; background: #FFF6C9; border: 2px solid var(--ink); border-radius: 14px; padding: 14px 16px; color: var(--ink); }
+  .order-box h4 { font: 400 1.35rem/1.1 var(--script); color: var(--coral); margin: 0 0 6px; }
+  .order-box ul { margin: 0 0 8px; padding-left: 18px; }
+  .order-box .link-btn { background: none; border: 0; padding: 0; font: 700 .95rem var(--body); color: var(--ocean-deep); text-decoration: underline; cursor: pointer; }
+  .booking .order-box { margin-bottom: 14px; }
+
   /* ---------- packages ---------- */
   .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; align-items: stretch; }
   .pack {
@@ -414,35 +462,35 @@
   <!-- ---------- MENU (dishes from the El Riqui restaurant menu — confirm which ones the trailer serves) ---------- -->
   <section id="menu" class="menu">
     <div class="wrap">
-      <span class="eyebrow" data-es="El menú">The menu</span>
-      <h2 data-es="Hecho fresco, frente a tus invitados.">Made fresh, right in front of your guests.</h2>
-      <p class="lede" data-es="Los favoritos de la marisquería El Riqui. Armamos el menú a la medida de tu evento.">Favorites from the El Riqui marisquería. We build the menu around your event.</p>
+      <span class="eyebrow" data-es="Menú para eventos">Catering menu</span>
+      <h2 data-es="Arma tu pedido.">Build your order.</h2>
+      <p class="lede" data-es="Los favoritos de la marisquería El Riqui, por charola. Agrega lo que quieras y te mandamos la cotización con tamaños y precio.">Favorites from the El Riqui marisquería, by the tray. Add what you want and we send you a quote with sizes and price.</p>
       <figure class="menu-strip">
         <img src="img/dishes-strip.jpg" width="1565" height="490" loading="lazy" alt="El Riqui dishes: green aguachile, chicharroncitos, black chiltepín aguachile, crab claws and Don Riqui shrimp" data-es-alt="Platillos de El Riqui: aguachile verde, chicharroncitos, aguachile negro de chiltepín, manitas de jaiba y camarones Don Riqui">
         <figcaption data-es="Pueden ser fríos o calientes">Cold ones and hot ones, too</figcaption>
       </figure>
       <div class="menu-grid">
-        <div class="dish">
+        <div class="dish" data-item="ceviche-riqui">
           <h3 data-es="Ceviche El Riquí">Ceviche El Riquí</h3>
           <p data-es="Camarón fresco, pepino, tomate, cebolla y cilantro, caldudito en salsa de chiltepín.">Fresh shrimp, cucumber, tomato, onion and cilantro in a brothy chiltepín salsa.</p>
         </div>
-        <div class="dish">
+        <div class="dish" data-item="ceviche-mazatlan">
           <h3 data-es="Ceviche de pescado estilo Mazatlán">Mazatlán-style fish ceviche</h3>
           <p data-es="Ceviche de sierra estilo Mazatlán.">Sierra fish ceviche the way they make it in Mazatlán.</p>
         </div>
-        <div class="dish">
+        <div class="dish" data-item="ceviche-petra">
           <h3 data-es="Ceviche Doña Petra">Ceviche Doña Petra</h3>
           <p data-es="Camarón fresco, trocitos de mango, pepino, cebolla y cilantro en una salsita verde.">Fresh shrimp, bits of mango, cucumber, onion and cilantro in a green salsa.</p>
         </div>
-        <div class="dish">
+        <div class="dish" data-item="aguachiles">
           <h3 data-es="Aguachiles">Aguachiles</h3>
           <p data-es="De serrano verde, negro de chiltepín o habanero tatemado. Tú eliges qué tan picoso.">Green serrano, black chiltepín, or charred habanero. Pick your heat.</p>
         </div>
-        <div class="dish">
+        <div class="dish" data-item="tostadas">
           <h3 data-es="Tostaditas">Tostadas</h3>
           <p data-es="La Mixta, de pulpo, de atún fresco con ponzu o de camarón cocido en salsita negra.">La Mixta, octopus, fresh tuna with ponzu, or cooked shrimp in salsa negra.</p>
         </div>
-        <div class="dish">
+        <div class="dish" data-item="aguas">
           <h3 data-es="Aguas frescas">Aguas frescas</h3>
           <p data-es="Horchata, jamaica y limonada para acompañar.">Horchata, jamaica and limonada to go with it.</p>
         </div>
@@ -456,7 +504,7 @@
     <div class="wrap">
       <span class="eyebrow" data-es="Paquetes">Packages</span>
       <h2 data-es="Un paquete para cada fiesta.">A package for every party.</h2>
-      <p class="lede" data-es="El precio depende de la fecha, el lugar y el menú. Pide tu cotización, sin compromiso.">Pricing depends on your date, location, and menu. Ask for a quote, no commitment.</p>
+      <p class="lede" data-es="Agrega un paquete a tu pedido. El precio depende de la fecha, el lugar y cuántas personas; te lo mandamos con tu cotización, sin compromiso.">Add a package to your order. Price depends on the date, place and guest count; we send it with your quote, no commitment.</p>
       <div class="packs">
         <article class="pack">
           <span class="size" data-es="Reuniones chicas">Small gatherings</span>
@@ -466,7 +514,7 @@
             <li data-es="Tostadas, salsas y limones">Tostadas, salsas, and limes</li>
             <li data-es="Servicio desde el tráiler">Service from the trailer</li>
           </ul>
-          <a class="btn ghost" href="#quote" data-pack="La Fiestita" data-es="Cotizar este">Quote this one</a>
+          <div class="pack-add" data-item="pack-la-fiestita"></div>
         </article>
         <article class="pack featured">
           <span class="size" data-es="La más pedida">Most popular</span>
@@ -477,7 +525,7 @@
             <li data-es="Tostadas, salsas y limones">Tostadas, salsas, and limes</li>
             <li data-es="Aguas frescas">Aguas frescas</li>
           </ul>
-          <a class="btn" href="#quote" data-pack="La Pachanga" data-es="Cotizar este">Quote this one</a>
+          <div class="pack-add" data-item="pack-la-pachanga"></div>
         </article>
         <article class="pack">
           <span class="size" data-es="Eventos grandes">Big events</span>
@@ -488,7 +536,7 @@
             <li data-es="Menú a la medida">Custom menu options</li>
             <li data-es="Aguas frescas">Aguas frescas</li>
           </ul>
-          <a class="btn ghost" href="#quote" data-pack="El Fiestón" data-es="Cotizar este">Quote this one</a>
+          <div class="pack-add" data-item="pack-el-fieston"></div>
         </article>
       </div>
     </div>
@@ -606,6 +654,7 @@
       </div>
 
       <form id="quote-form" novalidate>
+        <div class="order-box" id="order-box" hidden></div>
         <div class="field">
           <label for="f-guests" data-es="¿Cuántas personas?">How many people?</label>
           <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50" required>
@@ -662,6 +711,7 @@
       <!-- Online booking: shown instead of the form when SITE.bookingUrl is set.
            Bookings land straight on the owner's Google Calendar. -->
       <div class="booking" id="booking" hidden>
+        <div class="order-box" id="order-box-book" hidden></div>
         <iframe id="booking-frame" title="Book your event" loading="lazy"></iframe>
         <p class="booking-alt"><a id="booking-link" href="#" target="_blank" rel="noopener" data-es="Abrir el calendario en otra pestaña">Open the booking calendar in a new tab</a></p>
       </div>
@@ -680,6 +730,35 @@
 <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>
   <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.300 8.700 3.300 15.700c0 2.300.6 4.400 1.700 6.300L3 29l7.200-1.900c1.800 1 3.800 1.500 5.800 1.500 7 0 12.700-5.700 12.700-12.800C28.700 8.700 23 3 16 3zm0 23.300c-1.800 0-3.600-.5-5.200-1.400l-.4-.2-4.200 1.100 1.100-4.100-.3-.4a10.500 10.500 0 1 1 9 5zm5.800-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.2-.4.2-.7.1-1.900-.9-3.100-1.700-4.300-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5-.1-.2-.7-1.700-1-2.300-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.300-1.100 1-1.100 2.500s1.100 2.900 1.200 3.100c.2.2 2.200 3.300 5.300 4.600 2 .8 2.700.9 3.700.8.6-.1 1.900-.8 2.100-1.500.3-.7.3-1.400.2-1.500-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
+
+<button class="cart-bar" id="cart-bar" type="button" hidden>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"/></svg>
+  <span data-es="Mi pedido">My order</span><span class="count" id="cart-count">0</span>
+  <span class="go" data-es="Ver">View</span>
+</button>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h3 id="cart-title" data-es="Mi pedido">My order</h3>
+    <button class="cart-close" id="cart-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="cart-body">
+    <ul class="cart-list" id="cart-list"></ul>
+    <p class="cart-empty" id="cart-empty" data-es="Tu pedido está vacío. Agrega charolas o un paquete del menú.">Your order is empty. Add trays or a package from the menu.</p>
+    <div class="cart-fields">
+      <div>
+        <label for="c-guests" data-es="¿Cuántas personas?">How many people?</label>
+        <input id="c-guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50">
+      </div>
+      <div>
+        <label for="c-date" data-es="¿Qué día?">What day?</label>
+        <span class="date-wrap empty"><input id="c-date" type="date"><span class="ph" data-es="Elige un día">Pick a day</span></span>
+      </div>
+    </div>
+    <p class="cart-note" data-es="Nada se cobra aquí. Te mandamos la cotización con tamaños y precio.">Nothing is charged here. We send you a quote with sizes and price.</p>
+    <button class="btn" id="cart-go" type="button" data-es="Pedir mi cotización">Request my quote</button>
+  </div>
+</dialog>
 
 <script>
 /* =====================================================================
@@ -714,6 +793,7 @@ if (SITE.bookingUrl) {
   $('#booking').hidden = false;
   $('#quick-form').hidden = true;
   $('#hero-book').hidden = false;
+  const cg = $('#cart-go'); cg.textContent = 'Book your date'; cg.dataset.es = 'Reserva tu fecha';
   const labels = {
     'Cotizar': ['Book now', 'Reservar'],
     'Cotiza tu evento': ['Book your date', 'Reserva tu fecha'],
@@ -748,6 +828,7 @@ function setLang(next) {
       ? (lang === 'es' ? 'Se abre tu correo con el mensaje listo para enviar.' : 'This opens your email with the message ready to send.')
       : '';
   $('#form-msg').hidden = true;
+  if (typeof renderCart === 'function' && typeof cart !== 'undefined') renderCart();
   try { localStorage.setItem('elriqui-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -784,7 +865,114 @@ $('#quick-form').addEventListener('submit', (e) => {
   setTimeout(() => (next || $('#submit-btn')).focus({ preventScroll: true }), 450);
 });
 
-document.querySelectorAll('[data-pack]').forEach((a) => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; $('#more').open = true; }));
+
+
+/* ---------- catering order cart (no payment: it goes with the quote request) ---------- */
+const UNITS = {
+  tray: { en: ['tray', 'trays'], es: ['charola', 'charolas'] },
+  jug: { en: ['jug', 'jugs'], es: ['vitrolero', 'vitroleros'] },
+  pack: { en: ['package', 'packages'], es: ['paquete', 'paquetes'] }
+};
+const ITEMS = {
+  'ceviche-riqui': { en: 'Ceviche El Riquí', es: 'Ceviche El Riquí', unit: 'tray' },
+  'ceviche-mazatlan': { en: 'Mazatlán-style fish ceviche', es: 'Ceviche de pescado estilo Mazatlán', unit: 'tray' },
+  'ceviche-petra': { en: 'Ceviche Doña Petra', es: 'Ceviche Doña Petra', unit: 'tray' },
+  'aguachiles': { en: 'Aguachiles', es: 'Aguachiles', unit: 'tray' },
+  'tostadas': { en: 'Tostadas', es: 'Tostaditas', unit: 'tray' },
+  'aguas': { en: 'Aguas frescas', es: 'Aguas frescas', unit: 'jug' },
+  'pack-la-fiestita': { en: 'La Fiestita package', es: 'Paquete La Fiestita', unit: 'pack', pack: 'La Fiestita' },
+  'pack-la-pachanga': { en: 'La Pachanga package', es: 'Paquete La Pachanga', unit: 'pack', pack: 'La Pachanga' },
+  'pack-el-fieston': { en: 'El Fiestón package', es: 'Paquete El Fiestón', unit: 'pack', pack: 'El Fiestón' }
+};
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('elriqui-cart') || '{}') || {}; } catch (e) { cart = {}; }
+Object.keys(cart).forEach((k) => { if (!ITEMS[k] || !(cart[k] > 0)) delete cart[k]; });
+const T = (en, es) => (lang === 'es' ? es : en);
+const qtyText = (id, n) => { const u = UNITS[ITEMS[id].unit][lang]; return n + ' ' + (n === 1 ? u[0] : u[1]); };
+const itemName = (id) => ITEMS[id][lang];
+const lineText = (id) => (ITEMS[id].unit === 'pack' ? itemName(id) : qtyText(id, cart[id]) + ' · ' + itemName(id));
+const cartIds = () => Object.keys(ITEMS).filter((k) => cart[k] > 0);
+
+function setQty(id, n) {
+  n = Math.max(0, Math.min(99, n | 0));
+  if (ITEMS[id].unit === 'pack') {           // one package at a time
+    Object.keys(ITEMS).forEach((k) => { if (ITEMS[k].unit === 'pack') delete cart[k]; });
+    n = Math.min(n, 1);
+  }
+  if (n) cart[id] = n; else delete cart[id];
+  try { localStorage.setItem('elriqui-cart', JSON.stringify(cart)); } catch (e) {}
+  const p = cartIds().find((k) => ITEMS[k].pack);
+  $('#f-pack').value = p ? ITEMS[p].pack : 'Not sure yet';
+  renderCart();
+}
+
+function stepperHtml(id) {
+  return '<div class="stepper"><button type="button" data-dec="' + id + '" aria-label="' + T('One less', 'Uno menos') + '">−</button>' +
+    '<output>' + qtyText(id, cart[id]) + '</output>' +
+    '<button type="button" data-inc="' + id + '" aria-label="' + T('One more', 'Uno más') + '">+</button></div>';
+}
+
+function renderCart() {
+  document.querySelectorAll('.dish[data-item]').forEach((d) => {
+    let row = d.querySelector('.add-row');
+    if (!row) { row = document.createElement('div'); row.className = 'add-row'; d.appendChild(row); }
+    const id = d.dataset.item;
+    const add = ITEMS[id].unit === 'jug' ? T('+ Add a jug', '+ Agregar vitrolero') : T('+ Add a tray', '+ Agregar charola');
+    row.innerHTML = cart[id] ? stepperHtml(id) : '<button type="button" class="add-btn" data-inc="' + id + '">' + add + '</button>';
+  });
+  document.querySelectorAll('.pack-add[data-item]').forEach((d) => {
+    const id = d.dataset.item;
+    d.innerHTML = cart[id]
+      ? '<p class="added-note">✓ ' + T('In your order', 'En tu pedido') + '</p><button type="button" class="add-btn" data-dec="' + id + '">' + T('Remove', 'Quitar') + '</button>'
+      : '<button type="button" class="add-btn" data-inc="' + id + '">' + T('+ Add to my order', '+ Agregar a mi pedido') + '</button>';
+  });
+  const ids = cartIds();
+  const count = ids.reduce((a, k) => a + cart[k], 0);
+  $('#cart-count').textContent = count;
+  $('#cart-bar').hidden = !count;
+  $('#cart-empty').hidden = !!count;
+  $('#cart-list').innerHTML = ids.map((k) => '<li><span class="name">' + itemName(k) + '</span>' + stepperHtml(k) + '</li>').join('');
+  const box = ids.length
+    ? '<h4>' + T('Your order', 'Tu pedido') + '</h4><ul>' + ids.map((k) => '<li>' + lineText(k) + '</li>').join('') + '</ul>' +
+      '<button type="button" class="link-btn" data-open-cart>' + T('Change my order', 'Cambiar mi pedido') + '</button>'
+    : '';
+  ['#order-box', '#order-box-book'].forEach((sel) => { $(sel).innerHTML = box; $(sel).hidden = !ids.length; });
+  if (ids.length) $('#order-box-book').insertAdjacentHTML('beforeend',
+    '<p class="cart-note">' + T('Add this list to the notes when you book.', 'Agrega esta lista en las notas al reservar.') + '</p>');
+}
+
+document.addEventListener('click', (e) => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) setQty(inc.dataset.inc, (cart[inc.dataset.inc] || 0) + 1);
+  else if (dec) setQty(dec.dataset.dec, (cart[dec.dataset.dec] || 0) - 1);
+  else if (e.target.closest('[data-open-cart]')) openCart();
+});
+
+const cartDlg = $('#cart');
+function openCart() {
+  if ($('#f-guests').value && !$('#c-guests').value) $('#c-guests').value = $('#f-guests').value;
+  if ($('#f-date').value && !$('#c-date').value) { $('#c-date').value = $('#f-date').value; syncDate($('#c-date')); }
+  if (cartDlg.showModal) cartDlg.showModal(); else cartDlg.setAttribute('open', '');
+}
+const closeCart = () => (cartDlg.close ? cartDlg.close() : cartDlg.removeAttribute('open'));
+$('#cart-bar').addEventListener('click', openCart);
+$('#cart-close').addEventListener('click', closeCart);
+cartDlg.addEventListener('click', (e) => { if (e.target === cartDlg) closeCart(); });
+$('#c-date').min = todayIso;
+$('#c-date').addEventListener('change', () => syncDate($('#c-date')));
+$('#c-date').addEventListener('input', () => syncDate($('#c-date')));
+syncDate($('#c-date'));
+$('#cart-go').addEventListener('click', () => {
+  if ($('#c-guests').value) $('#f-guests').value = $('#c-guests').value;
+  if ($('#c-date').value) { $('#f-date').value = $('#c-date').value; syncDate($('#f-date')); }
+  closeCart();
+  $('#quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!SITE.bookingUrl) {
+    const next = ['#f-guests', '#f-date', '#f-place', '#f-name', '#f-phone'].map((id) => $(id)).find((el) => !el.value);
+    setTimeout(() => (next || $('#submit-btn')).focus({ preventScroll: true }), 450);
+  }
+});
+if (SITE.whatsapp) document.body.classList.add('has-wa');
 
 function showMsg(en, es) { const m = $('#form-msg'); m.textContent = lang === 'es' ? es : en; m.hidden = false; }
 
@@ -807,7 +995,9 @@ form.addEventListener('submit', (e) => {
     L.name + ': ' + v.name, L.phone + ': ' + v.phone, L.date + ': ' + v.date, L.guests + ': ' + v.guests,
     L.type + ': ' + optText('#f-type'), L.pack + ': ' + optText('#f-pack'), L.place + ': ' + v.place
   ];
-  if (v.notes.trim()) lines.push(L.notes + ': ' + v.notes.trim());
+  const ord = cartIds();
+  if (ord.length) { lines.push('', T('Order:', 'Pedido:')); ord.forEach((k) => lines.push('- ' + lineText(k))); }
+  if (v.notes.trim()) lines.push('', L.notes + ': ' + v.notes.trim());
   const text = lines.join('\n');
 
   if (SITE.whatsapp) {

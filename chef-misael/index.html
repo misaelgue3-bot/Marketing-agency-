@@ -965,6 +965,7 @@ form.addEventListener('submit', (e) => {
 let saved = null;
 try { saved = localStorage.getItem('chefmisael-lang'); } catch (e) {}
 setLang(saved || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'));
+(function () { const p = cartIds().find((k) => ITEMS[k].exp); if (p) $('#f-pack').value = ITEMS[p].exp; })();
 </script>
 </body>
 </html>

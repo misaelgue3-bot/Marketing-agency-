@@ -22,11 +22,17 @@ agency app in the rest of this repo. The folder keeps its old name
 
 ## Look
 
-Colors and lettering follow the El Riqui restaurant site (mariscos de carreta):
-red `#DE0031`, yellow `#FFE73B`, ocean blue `#006B90`, sky blue `#35A5BB`,
-dark maroon text `#2A0D08`. Headings are Montserrat Black, labels Oswald,
-body Lato. All colors are CSS variables at the top of `index.html`.
-The real El Riqui logo file is not in the page yet; the header uses a text wordmark.
+Colors follow the El Riqui restaurant site: red header and footer `#DE0031`,
+ocean-blue sections `#0077A1` / `#016484` with white text, sky blue `#33A2BA`,
+yellow `#FFE73B` buttons with red text, navy `#0B2A3A` outlines.
+Lettering follows El Riqui's vintage menu and promo art: Titan One headings with a
+red and navy offset, Yellowtail script for small labels, Lato for body text.
+All colors are CSS variables at the top of `index.html`.
+
+Images in `img/` come from El Riqui's own website and printed menu: the logo
+(`logo-white.png`, `logo-color.jpg`), the mascot menu cover, and food photos.
+Some menu photos are low resolution; swap in real photos from catering events
+when you have them (same file names, or edit the `<img>` tags).
 
 ## Before launch
 
@@ -38,7 +44,7 @@ Everything below is draft content to confirm or replace:
       (phone, email, Instagram, restaurant link). Service area is set to the Inland Empire; change it if needed.
 - [ ] Check the menu: it lists El Riqui restaurant dishes; remove any the trailer won't serve.
 - [ ] Set the real **package** contents and guest sizes (and prices, if you want them shown).
-- [ ] Swap the three drawn photo tiles (and ideally the hero drawing) for real photos of the trailer and food.
+- [ ] Add a real photo of the trailer, and sharper food photos from your own events.
 - [ ] Add the El Riqui logo file if the restaurant can share it.
 - [ ] Confirm the FAQ answers match how you actually operate.
 

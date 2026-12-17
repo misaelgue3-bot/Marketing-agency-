@@ -122,10 +122,22 @@
     max-width: 600px;
   }
   .quick label { display: block; font: 400 1.25rem/1.1 var(--script); color: var(--coral); margin: 0 0 6px 2px; }
+  .quick > div { min-width: 0; }
   .quick input { padding: 12px; font-size: 1.05rem; }
+  /* iPhone: plain boxes the same height, a "Pick a day" hint while the day is empty */
+  input[type="number"], input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 52px; min-width: 0; font-size: max(16px, 1rem); }
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+  .date-wrap { position: relative; display: block; }
+  .date-wrap .ph { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #7b8a93; pointer-events: none; font: 400 1rem var(--body); }
+  .date-wrap:not(.empty) .ph { display: none; }
+  .date-wrap.empty input { color: transparent; }
+  .date-wrap.empty input:focus { color: var(--ink); }
+  .date-wrap.empty input:focus + .ph { display: none; }
   .quick .btn { box-shadow: 3px 3px 0 var(--ink); padding: 15px 20px; white-space: nowrap; }
   .quick + .cta-row { margin-top: 18px; }
-  @media (max-width: 520px) { .quick { grid-template-columns: 1fr 1fr; } .quick .btn { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .quick { grid-template-columns: 1fr; padding: 16px; } .quick label { font-size: 1.35rem; } .quick .btn { width: 100%; } }
   .ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-weight: 500; font-size: .95rem; }
   .ticks li::before { content: "✓"; color: var(--sun); font-weight: 700; margin-right: 7px; }
   .hero-art { position: relative; }
@@ -342,11 +354,11 @@
         <form class="quick" id="quick-form" novalidate aria-label="Quick quote">
           <div>
             <label for="q-guests" data-es="¿Cuántas personas?">How many people?</label>
-            <input id="q-guests" type="number" min="1" inputmode="numeric" placeholder="50">
+            <input id="q-guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50">
           </div>
           <div>
             <label for="q-date" data-es="¿Qué día?">What day?</label>
-            <input id="q-date" type="date">
+            <span class="date-wrap empty"><input id="q-date" type="date"><span class="ph" data-es="Elige un día">Pick a day</span></span>
           </div>
           <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
         </form>
@@ -596,11 +608,11 @@
       <form id="quote-form" novalidate>
         <div class="field">
           <label for="f-guests" data-es="¿Cuántas personas?">How many people?</label>
-          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="50" required>
+          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50" required>
         </div>
         <div class="field">
           <label for="f-date" data-es="¿Qué día?">What day?</label>
-          <input id="f-date" name="date" type="date" required>
+          <span class="date-wrap empty"><input id="f-date" name="date" type="date" required><span class="ph" data-es="Elige un día">Pick a day</span></span>
         </div>
         <div class="field full">
           <label for="f-place" data-es="¿En qué ciudad?">What city?</label>
@@ -756,12 +768,17 @@ const today = new Date();
 const todayIso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 $('#f-date').min = todayIso;
 $('#q-date').min = todayIso;
+const syncDate = (el) => el.parentElement.classList.toggle('empty', !el.value);
+document.querySelectorAll('.date-wrap input').forEach((el) => {
+  ['input', 'change', 'blur'].forEach((ev) => el.addEventListener(ev, () => syncDate(el)));
+  syncDate(el);
+});
 
 /* quick quote in the hero: carries people and day down to the form */
 $('#quick-form').addEventListener('submit', (e) => {
   e.preventDefault();
   if ($('#q-guests').value) $('#f-guests').value = $('#q-guests').value;
-  if ($('#q-date').value) $('#f-date').value = $('#q-date').value;
+  if ($('#q-date').value) { $('#f-date').value = $('#q-date').value; syncDate($('#f-date')); }
   $('#quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const next = ['#f-guests', '#f-date', '#f-place', '#f-name', '#f-phone'].map((id) => $(id)).find((el) => !el.value);
   setTimeout(() => (next || $('#submit-btn')).focus({ preventScroll: true }), 450);

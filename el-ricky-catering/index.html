@@ -221,7 +221,11 @@
   form .btn { grid-column: 1 / -1; width: 100%; }
   .form-note { grid-column: 1 / -1; font-size: .88rem; color: var(--ink-soft); text-align: center; }
   .form-msg { grid-column: 1 / -1; background: var(--sun); border: 2px solid var(--ink); border-radius: 10px; padding: 12px 14px; font-weight: 500; font-size: .95rem; }
-  @media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; } }
+  .booking { background: var(--paper); border-radius: 18px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .booking iframe { display: block; width: 100%; height: 680px; border: 0; border-radius: 12px; background: #fff; }
+  .booking-alt { margin: 10px 4px 4px; font-size: .9rem; color: var(--ink-soft); text-align: center; }
+  .booking-alt a { color: var(--teal); font-weight: 700; }
+  @media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; } .booking iframe { height: 760px; } }
   @media (max-width: 520px) { form { grid-template-columns: 1fr; } }
 
   footer { background: var(--ink); color: rgba(255, 245, 225, .75); border-top: 2px solid rgba(255, 245, 225, .2); padding: 28px 0 40px; font-size: .92rem; }
@@ -585,6 +589,13 @@
         <button class="btn" type="submit" id="submit-btn" data-es="Enviar cotización">Send my quote request</button>
         <p class="form-note" id="form-note"></p>
       </form>
+
+      <!-- Online booking: shown instead of the form when SITE.bookingUrl is set.
+           Bookings land straight on the owner's Google Calendar. -->
+      <div class="booking" id="booking" hidden>
+        <iframe id="booking-frame" title="Book your event" loading="lazy"></iframe>
+        <p class="booking-alt"><a id="booking-link" href="#" target="_blank" rel="noopener" data-es="Abrir el calendario en otra pestaña">Open the booking calendar in a new tab</a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -605,6 +616,8 @@
    SITE SETTINGS — fill these in. Anything left empty is hidden on the page.
    ===================================================================== */
 const SITE = {
+  bookingUrl: '',     // Google Calendar booking page link. When set, visitors book online and
+                      // the booking lands on your calendar; the quote form below is hidden.
   whatsapp: '',       // digits only, with country code. Example: '15551234567'
   phone: '',          // as you want it displayed. Example: '(555) 123-4567'
   email: '',          // where quote requests go if there is no WhatsApp number
@@ -616,6 +629,29 @@ const SITE = {
 
 const $ = (s) => document.querySelector(s);
 let lang = 'en';
+
+/* ---------- online booking (runs before translations are cached) ---------- */
+if (SITE.bookingUrl) {
+  const sec = $('#quote');
+  const set = (sel, en, es) => { const el = sec.querySelector(sel); el.innerHTML = en; el.dataset.es = es; };
+  set('.eyebrow', 'Book your event', 'Reserva tu evento');
+  set('h2', 'Pick your date.', 'Escoge tu fecha.');
+  set('.lede', 'Choose an open date and time, tell us about your party, and it goes straight on our calendar. We confirm the menu and price with you after.', 'Escoge una fecha y hora libre, cuéntanos de tu fiesta y queda directo en nuestro calendario. Después confirmamos contigo el menú y el precio.');
+  const url = SITE.bookingUrl + (SITE.bookingUrl.includes('?') ? '&' : '?') + 'gv=true';
+  $('#booking-frame').src = url;
+  $('#booking-link').href = SITE.bookingUrl;
+  $('#quote-form').hidden = true;
+  $('#booking').hidden = false;
+  const labels = {
+    'Cotizar': ['Book now', 'Reservar'],
+    'Cotiza tu evento': ['Book your date', 'Reserva tu fecha'],
+    'Cotizar este': ['Book this one', 'Reservar este']
+  };
+  document.querySelectorAll('a[href="#quote"]').forEach((a) => {
+    const l = labels[a.dataset.es];
+    if (l) { a.textContent = l[0]; a.dataset.es = l[1]; }
+  });
+}
 
 /* ---------- language toggle ---------- */
 const translatable = [...document.querySelectorAll('[data-es]')];

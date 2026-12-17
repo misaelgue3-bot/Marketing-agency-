@@ -16,7 +16,9 @@ agency app in the rest of this repo. The folder keeps its old name
 6. **The trailer** — what we bring, what the host needs, photo slots
 7. **Our story** — catering from the El Riqui family
 8. **FAQ** — travel area, booking lead time, cost, allergies, rain
-9. **Quote form** — sends the request as a ready-to-send WhatsApp message (or email)
+9. **Booking** — visitors pick a date on a Google Calendar booking page embedded here, and the
+   booking lands on the owner's calendar. Until a booking link is set, a quote form shows instead
+   (it sends a ready-to-send WhatsApp message or email).
 
 ## Look
 
@@ -30,15 +32,34 @@ The real El Riqui logo file is not in the page yet; the header uses a text wordm
 
 Everything below is draft content to confirm or replace:
 
-- [ ] Confirm the name and spelling: **El Riqui**.
-- [ ] Fill in the `SITE` block at the bottom of `index.html`
-      (WhatsApp, phone, email, Instagram, restaurant link, service area).
-      Until a WhatsApp number or email is set, the quote form cannot send.
+- [x] Name confirmed: **El Riqui**.
+- [ ] Make the Google Calendar booking page (steps below) and paste its link into `bookingUrl`.
+- [ ] Fill in the rest of the `SITE` block at the bottom of `index.html`
+      (phone, email, Instagram, restaurant link, service area).
 - [ ] Pick which restaurant dishes the trailer serves (menu section).
 - [ ] Set the real **package** contents and guest sizes (and prices, if you want them shown).
 - [ ] Add real **photos** of the trailer and food in the three photo slots and, ideally, the hero.
 - [ ] Add the El Riqui logo file if the restaurant can share it.
 - [ ] Confirm the FAQ answers match how you actually operate.
+
+## Online booking (Google Calendar)
+
+Bookings go straight onto a Google Calendar through a free appointment schedule.
+It has to be made on a computer, not the phone app.
+
+1. On a computer, open Google Calendar → **Create** → **Appointment schedule**.
+2. Title: "El Riqui Catering". Duration: custom, for example 3 hours per event.
+   Set the days and hours the trailer can work, a minimum lead time
+   (for example 7 days) and **Maximum bookings per day: 1**.
+3. Under **Calendars**, pick the calendar the bookings should go on and tick
+   **Check calendars for availability** so busy days are hidden.
+4. Location: **In-person meeting**. Booking form: add questions for event address,
+   number of guests, type of event and package. Tick **Require email verification**.
+5. Save, then **Share** → copy the booking page link and paste it into
+   `bookingUrl` in the `SITE` block of `index.html`.
+
+When `bookingUrl` is set, the quote section turns into the embedded booking page,
+and every "Get a quote" button becomes "Book your date".
 
 ## Preview
 

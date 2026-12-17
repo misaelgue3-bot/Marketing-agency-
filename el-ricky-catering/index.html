@@ -98,7 +98,8 @@
   }
   .lang button[aria-pressed="true"] { background: var(--coral); color: #fff; }
   @media (max-width: 860px) { .nav-links { display: none; } }
-  @media (max-width: 480px) { .nav { gap: 10px; } .nav .btn { display: none; } }
+  .nav .btn { white-space: nowrap; }
+  @media (max-width: 600px) { .nav { gap: 10px; } .nav .btn { display: none; } }
 
   /* ---------- hero ---------- */
   .hero { padding: clamp(40px, 6vw, 72px) 0 0; overflow: hidden; background: var(--ocean); }

@@ -3,30 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Ricky Catering — Ceviche trailer for your event</title>
-<meta name="description" content="Hire the El Ricky ceviche trailer for weddings, birthdays, quinceañeras and company events. Fresh ceviche made on site. Request a quote.">
-<meta property="og:title" content="El Ricky Catering — Ceviche trailer for your event">
+<title>El Riqui Catering — Ceviche trailer for your event</title>
+<meta name="description" content="Hire the El Riqui ceviche trailer for weddings, birthdays, quinceañeras and company events. Fresh ceviche made on site. Request a quote.">
+<meta property="og:title" content="El Riqui Catering — Ceviche trailer for your event">
 <meta property="og:description" content="Fresh ceviche made on site, served from our trailer at your party. Request a quote.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0E6B6B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B9D531'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23F2F7C4'/%3E%3Cg stroke='%23B9D531' stroke-width='3'%3E%3Cpath d='M32 9v46M9 32h46M16 16l32 32M48 16L16 48'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#DE0031">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2335A5BB'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23E3F4F8'/%3E%3Cg stroke='%2335A5BB' stroke-width='3'%3E%3Cpath d='M32 9v46M9 32h46M16 16l32 32M48 16L16 48'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Oswald:wght@500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #FFF5E1;
-    --paper: #FFFBF2;
-    --ink: #10323A;
-    --ink-soft: #456168;
-    --teal: #0E6B6B;
-    --teal-deep: #0A4F52;
-    --lime: #B9D531;
-    --coral: #F4502F;
-    --sun: #FFC533;
-    --line: rgba(16, 50, 58, .16);
-    --display: "Bowlby One", "Arial Black", Impact, sans-serif;
-    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* El Riqui brand colors, taken from mariscoselriqui.com */
+    --cream: #FFF7E8;
+    --paper: #FFFFFF;
+    --ink: #2A0D08;
+    --ink-soft: #5E4A45;
+    --teal: #006B90;      /* ocean blue */
+    --teal-deep: #00506C;
+    --lime: #35A5BB;      /* sky blue */
+    --coral: #DE0031;     /* El Riqui red */
+    --sun: #FFE73B;       /* El Riqui yellow */
+    --line: rgba(42, 13, 8, .16);
+    --display: "Montserrat", "Arial Black", Impact, sans-serif;
+    --label: "Oswald", "Arial Narrow", sans-serif;
+    --body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
     --wrap: 1120px;
   }
   * { box-sizing: border-box; }
@@ -37,14 +39,14 @@
   }
   img, svg { max-width: 100%; display: block; }
   a { color: inherit; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: .005em; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.04; margin: 0; letter-spacing: -.01em; overflow-wrap: break-word; }
   h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
   h3 { font-size: 1.3rem; line-height: 1.15; }
   p { margin: 0; }
   .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
   section { padding: clamp(64px, 9vw, 112px) 0; }
   .eyebrow {
-    display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .16em;
+    display: inline-block; font: 600 .9rem/1.2 var(--label); letter-spacing: .2em;
     text-transform: uppercase; color: var(--coral); margin-bottom: 14px;
   }
   .lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 56ch; margin-top: 16px; }
@@ -61,23 +63,21 @@
   .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
   .btn.ghost { background: var(--paper); color: var(--ink); }
   .btn.small { padding: 11px 18px; font-size: .92rem; box-shadow: 3px 3px 0 var(--ink); }
+  header .btn.small { background: var(--sun); color: var(--coral); }
 
   /* ---------- header ---------- */
   header {
-    position: sticky; top: 0; z-index: 20; background: rgba(255, 245, 225, .94);
-    backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink);
+    position: sticky; top: 0; z-index: 20; background: var(--coral); color: #fff;
+    border-bottom: 2px solid var(--ink);
   }
   .nav { display: flex; align-items: center; gap: 22px; height: 68px; }
-  .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; margin-right: auto; }
-  .brand b { font: 400 1.55rem/1 var(--display); color: var(--teal); }
-  .brand span {
-    font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-    background: var(--ink); color: var(--cream); padding: 4px 8px; border-radius: 4px;
-    transform: translateY(-3px);
-  }
+  .brand { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; color: #fff; }
+  .brand b { font: 900 1.6rem/1 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+  .brand span { font: 500 .62rem/1 var(--label); letter-spacing: .32em; text-transform: uppercase; margin-top: 4px; }
   .nav-links { display: flex; gap: 22px; }
   .nav-links a { text-decoration: none; font-weight: 500; font-size: .95rem; }
-  .nav-links a:hover { color: var(--coral); }
+  .nav-links a { color: #fff; }
+  .nav-links a:hover { color: var(--sun); }
   .lang {
     display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper);
   }
@@ -91,7 +91,7 @@
   /* ---------- hero ---------- */
   .hero { padding: clamp(40px, 6vw, 72px) 0 0; overflow: hidden; }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-  .hero h1 { font-size: clamp(2.7rem, 7.4vw, 5.2rem); }
+  .hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); }
   .hero h1 em { font-style: normal; color: var(--coral); }
   .hero .lede { font-size: 1.2rem; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
@@ -101,12 +101,12 @@
   @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { width: 100%; max-width: 520px; margin-inline: auto; } }
 
   .ticker {
-    margin-top: clamp(36px, 5vw, 60px); background: var(--ink); color: var(--cream);
+    margin-top: clamp(36px, 5vw, 60px); background: var(--teal); color: var(--cream);
     border-block: 2px solid var(--ink); overflow: hidden; white-space: nowrap;
   }
   .ticker-track { display: inline-flex; animation: slide 30s linear infinite; }
-  .ticker span { font: 400 1.05rem/1 var(--display); padding: 15px 0; letter-spacing: .04em; }
-  .ticker span::after { content: "✺"; color: var(--lime); margin: 0 22px; }
+  .ticker span { font: 900 1.05rem/1 var(--display); padding: 15px 0; letter-spacing: .04em; }
+  .ticker span::after { content: "✺"; color: var(--sun); margin: 0 22px; }
   @keyframes slide { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .ticker-track { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; }
@@ -119,8 +119,8 @@
     counter-increment: step; position: relative;
   }
   .step::before {
-    content: counter(step); font: 400 1.5rem/52px var(--display); width: 52px; height: 52px; text-align: center;
-    background: var(--lime); border: 2px solid var(--ink); border-radius: 50%; display: block; margin-bottom: 18px;
+    content: counter(step); font: 900 1.5rem/52px var(--display); width: 52px; height: 52px; text-align: center;
+    background: var(--sun); border: 2px solid var(--ink); border-radius: 50%; display: block; margin-bottom: 18px;
   }
   .step p { color: var(--ink-soft); margin-top: 8px; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
@@ -173,7 +173,7 @@
 
   /* ---------- about ---------- */
   .about-card {
-    background: var(--lime); border: 2px solid var(--ink); border-radius: 24px;
+    background: var(--sun); border: 2px solid var(--ink); border-radius: 24px;
     padding: clamp(30px, 5vw, 56px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center;
   }
   .about-card p { margin-top: 16px; max-width: 54ch; }
@@ -183,7 +183,7 @@
     border: 3px solid var(--ink); background: var(--cream); display: grid; place-items: center; text-align: center;
     transform: rotate(-8deg); box-shadow: 6px 6px 0 var(--ink); padding: 20px;
   }
-  .stamp b { font: 400 2rem/1 var(--display); color: var(--teal); display: block; }
+  .stamp b { font: 900 2rem/1 var(--display); color: var(--teal); display: block; }
   .stamp small { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .7rem; display: block; margin-top: 8px; }
   @media (max-width: 760px) { .about-card { grid-template-columns: 1fr; } }
 
@@ -195,17 +195,17 @@
     font-weight: 700; font-size: 1.1rem;
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 400 1.6rem/1 var(--display); color: var(--coral); }
+  summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 900 1.6rem/1 var(--display); color: var(--coral); }
   details[open] summary::after { content: "–"; }
   details p { padding: 0 0 22px; color: var(--ink-soft); max-width: 66ch; }
 
   /* ---------- quote ---------- */
   .quote { background: var(--ink); color: var(--cream); }
-  .quote .eyebrow { color: var(--lime); }
+  .quote .eyebrow { color: var(--sun); }
   .quote .lede { color: rgba(255, 245, 225, .8); }
   .quote-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
   .direct { margin-top: 30px; display: grid; gap: 12px; justify-items: start; }
-  .direct a { font-weight: 700; text-decoration-color: var(--lime); text-underline-offset: 4px; }
+  .direct a { font-weight: 700; text-decoration-color: var(--sun); text-underline-offset: 4px; }
   form {
     background: var(--paper); color: var(--ink); border-radius: 20px; padding: clamp(22px, 3.5vw, 34px);
     display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 2px solid var(--cream); box-shadow: 8px 8px 0 var(--coral);
@@ -238,15 +238,15 @@
 <body>
 
 <!-- =====================================================================
-     EL RICKY CATERING — one-page site
+     EL RIQUI CATERING — one-page site
      Edit your contact details in the SITE block at the bottom of this file.
      Every text has English in the HTML and Spanish in its data-es attribute.
      ===================================================================== -->
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="El Ricky Catering">
-      <b>El Ricky</b><span>Catering</span>
+    <a class="brand" href="#top" aria-label="El Riqui Catering">
+      <b>El Riqui</b><span data-es="Catering · Mariscos de carreta">Catering · Mariscos de carreta</span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how" data-es="Cómo funciona">How it works</a>
@@ -269,9 +269,9 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow" data-es="Tráiler de ceviche para eventos">Ceviche trailer for events</span>
+        <span class="eyebrow" data-es="Mariscos de carreta para tu evento">Mariscos de carreta, at your event</span>
         <h1 data-es="Ceviche fresco, <em>directo a tu fiesta.</em>">Fresh ceviche, <em>rolled up to your party.</em></h1>
-        <p class="lede" data-es="El Ricky llega a tu evento con su tráiler de ceviche. Lo preparamos ahí mismo, lo servimos a tus invitados y lo dejamos todo limpio. Tú solo disfruta.">El Ricky pulls up to your event with our ceviche trailer. We make it fresh on the spot, serve your guests, and clean up after. You just enjoy the party.</p>
+        <p class="lede" data-es="El Riqui llega a tu evento con su tráiler de mariscos estilo Sinaloa. Preparamos ceviches y aguachiles ahí mismo, los servimos a tus invitados y dejamos todo limpio. Tú solo disfruta.">El Riqui pulls up to your event with our Sinaloa-style seafood trailer. We make ceviches and aguachiles fresh on the spot, serve your guests, and clean up after. You just enjoy the party.</p>
         <div class="cta-row">
           <a class="btn" href="#quote" data-es="Cotiza tu evento">Get a quote for your event</a>
           <a class="btn ghost" href="#menu" data-es="Ver el menú">See the menu</a>
@@ -279,52 +279,52 @@
         <ul class="ticks">
           <li data-es="Preparado en el momento">Made fresh on site</li>
           <li data-es="Nosotros servimos">We serve your guests</li>
-          <li data-es="Receta de la casa">The house recipe</li>
+          <li data-es="Riquísimo y fresco">Riquísimo y fresco</li>
         </ul>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <!-- Illustration placeholder: swap for a real photo of the trailer when you have one -->
         <svg viewBox="0 0 560 440" role="img">
-          <circle cx="430" cy="110" r="78" fill="#B9D531" stroke="#10323A" stroke-width="3"/>
-          <circle cx="430" cy="110" r="60" fill="#F2F7C4" stroke="#10323A" stroke-width="2"/>
-          <g stroke="#B9D531" stroke-width="5" stroke-linecap="round">
+          <circle cx="430" cy="110" r="78" fill="#35A5BB" stroke="#2A0D08" stroke-width="3"/>
+          <circle cx="430" cy="110" r="60" fill="#E3F4F8" stroke="#2A0D08" stroke-width="2"/>
+          <g stroke="#35A5BB" stroke-width="5" stroke-linecap="round">
             <path d="M430 54v112M374 110h112M390 70l80 80M470 70l-80 80"/>
           </g>
-          <path d="M30 96 Q150 136 280 100 T530 96" fill="none" stroke="#10323A" stroke-width="2.5"/>
-          <g stroke="#10323A" stroke-width="2">
-            <circle cx="78" cy="118" r="9" fill="#FFC533"/><circle cx="140" cy="130" r="9" fill="#F4502F"/>
-            <circle cx="205" cy="127" r="9" fill="#FFC533"/><circle cx="268" cy="112" r="9" fill="#0E6B6B"/>
-            <circle cx="330" cy="100" r="9" fill="#F4502F"/>
+          <path d="M30 96 Q150 136 280 100 T530 96" fill="none" stroke="#2A0D08" stroke-width="2.5"/>
+          <g stroke="#2A0D08" stroke-width="2">
+            <circle cx="78" cy="118" r="9" fill="#FFE73B"/><circle cx="140" cy="130" r="9" fill="#DE0031"/>
+            <circle cx="205" cy="127" r="9" fill="#FFE73B"/><circle cx="268" cy="112" r="9" fill="#006B90"/>
+            <circle cx="330" cy="100" r="9" fill="#DE0031"/>
           </g>
-          <ellipse cx="270" cy="392" rx="240" ry="14" fill="#10323A" opacity=".14"/>
-          <path d="M448 318h70" stroke="#10323A" stroke-width="8" stroke-linecap="round"/>
-          <path d="M518 318v52" stroke="#10323A" stroke-width="6" stroke-linecap="round"/>
-          <rect x="70" y="170" width="380" height="180" rx="26" fill="#0E6B6B" stroke="#10323A" stroke-width="4"/>
-          <rect x="70" y="296" width="380" height="54" rx="0" fill="#0A4F52"/>
-          <path d="M70 296h380" stroke="#10323A" stroke-width="4"/>
-          <rect x="70" y="170" width="380" height="180" rx="26" fill="none" stroke="#10323A" stroke-width="4"/>
-          <rect x="112" y="218" width="216" height="74" rx="6" fill="#FFF5E1" stroke="#10323A" stroke-width="4"/>
-          <rect x="100" y="288" width="240" height="14" rx="4" fill="#FFC533" stroke="#10323A" stroke-width="3"/>
-          <g stroke="#10323A" stroke-width="3">
-            <path d="M96 222l14-44h220l14 44z" fill="#FFF5E1"/>
-            <path d="M118.600 178l-9 44h31.500l5-44z" fill="#F4502F"/>
-            <path d="M173.600 178l-1 44h31.500l-3-44z" fill="#F4502F"/>
-            <path d="M228.600 178l5 44h31.500l-9-44z" fill="#F4502F"/>
-            <path d="M283.600 178l11 44h31.500l-15-44z" fill="#F4502F"/>
+          <ellipse cx="270" cy="392" rx="240" ry="14" fill="#2A0D08" opacity=".14"/>
+          <path d="M448 318h70" stroke="#2A0D08" stroke-width="8" stroke-linecap="round"/>
+          <path d="M518 318v52" stroke="#2A0D08" stroke-width="6" stroke-linecap="round"/>
+          <rect x="70" y="170" width="380" height="180" rx="26" fill="#006B90" stroke="#2A0D08" stroke-width="4"/>
+          <rect x="70" y="296" width="380" height="54" rx="0" fill="#00506C"/>
+          <path d="M70 296h380" stroke="#2A0D08" stroke-width="4"/>
+          <rect x="70" y="170" width="380" height="180" rx="26" fill="none" stroke="#2A0D08" stroke-width="4"/>
+          <rect x="112" y="218" width="216" height="74" rx="6" fill="#FFF7E8" stroke="#2A0D08" stroke-width="4"/>
+          <rect x="100" y="288" width="240" height="14" rx="4" fill="#FFE73B" stroke="#2A0D08" stroke-width="3"/>
+          <g stroke="#2A0D08" stroke-width="3">
+            <path d="M96 222l14-44h220l14 44z" fill="#FFF7E8"/>
+            <path d="M118.600 178l-9 44h31.500l5-44z" fill="#DE0031"/>
+            <path d="M173.600 178l-1 44h31.500l-3-44z" fill="#DE0031"/>
+            <path d="M228.600 178l5 44h31.500l-9-44z" fill="#DE0031"/>
+            <path d="M283.600 178l11 44h31.500l-15-44z" fill="#DE0031"/>
           </g>
-          <g stroke="#10323A" stroke-width="3">
-            <path d="M150 288a26 14 0 0 0 52 0z" fill="#F4502F"/>
-            <path d="M232 288a26 14 0 0 0 52 0z" fill="#B9D531"/>
-            <circle cx="168" cy="278" r="7" fill="#FFC533"/><circle cx="184" cy="276" r="7" fill="#FFF5E1"/>
-            <circle cx="250" cy="278" r="7" fill="#FFF5E1"/><circle cx="266" cy="276" r="7" fill="#F4502F"/>
+          <g stroke="#2A0D08" stroke-width="3">
+            <path d="M150 288a26 14 0 0 0 52 0z" fill="#DE0031"/>
+            <path d="M232 288a26 14 0 0 0 52 0z" fill="#35A5BB"/>
+            <circle cx="168" cy="278" r="7" fill="#FFE73B"/><circle cx="184" cy="276" r="7" fill="#FFF7E8"/>
+            <circle cx="250" cy="278" r="7" fill="#FFF7E8"/><circle cx="266" cy="276" r="7" fill="#DE0031"/>
           </g>
-          <rect x="362" y="214" width="62" height="132" rx="8" fill="#FFC533" stroke="#10323A" stroke-width="4"/>
-          <circle cx="376" cy="284" r="4" fill="#10323A"/>
-          <text x="260" y="336" text-anchor="middle" font-family="'Bowlby One','Arial Black',sans-serif" font-size="27" fill="#FFF5E1" letter-spacing="2">EL RICKY</text>
-          <g stroke="#10323A" stroke-width="4">
-            <circle cx="150" cy="362" r="30" fill="#10323A"/><circle cx="150" cy="362" r="12" fill="#FFF5E1"/>
-            <circle cx="232" cy="362" r="30" fill="#10323A"/><circle cx="232" cy="362" r="12" fill="#FFF5E1"/>
+          <rect x="362" y="214" width="62" height="132" rx="8" fill="#FFE73B" stroke="#2A0D08" stroke-width="4"/>
+          <circle cx="376" cy="284" r="4" fill="#2A0D08"/>
+          <text x="260" y="336" text-anchor="middle" font-family="'Montserrat','Arial Black',sans-serif" font-size="27" font-weight="900" fill="#FFF7E8" letter-spacing="2">EL RIQUI</text>
+          <g stroke="#2A0D08" stroke-width="4">
+            <circle cx="150" cy="362" r="30" fill="#2A0D08"/><circle cx="150" cy="362" r="12" fill="#FFF7E8"/>
+            <circle cx="232" cy="362" r="30" fill="#2A0D08"/><circle cx="232" cy="362" r="12" fill="#FFF7E8"/>
           </g>
         </svg>
       </div>
@@ -360,36 +360,36 @@
     </div>
   </section>
 
-  <!-- ---------- MENU (SAMPLE — replace with the real catering menu) ---------- -->
+  <!-- ---------- MENU (dishes from the El Riqui restaurant menu — confirm which ones the trailer serves) ---------- -->
   <section id="menu" class="menu">
     <div class="wrap">
       <span class="eyebrow" data-es="El menú">The menu</span>
       <h2 data-es="Hecho fresco, frente a tus invitados.">Made fresh, right in front of your guests.</h2>
-      <p class="lede" data-es="Elige los que más te gusten. Armamos el menú a la medida de tu evento.">Pick your favorites. We build the menu around your event.</p>
+      <p class="lede" data-es="Los favoritos de la marisquería El Riqui. Armamos el menú a la medida de tu evento.">Favorites from the El Riqui marisquería. We build the menu around your event.</p>
       <div class="menu-grid">
         <div class="dish">
-          <h3 data-es="Ceviche de camarón">Shrimp ceviche</h3>
-          <p data-es="Camarón curtido en limón con tomate, cebolla, pepino y cilantro.">Shrimp cured in lime with tomato, onion, cucumber, and cilantro.</p>
+          <h3 data-es="Ceviche El Riquí">Ceviche El Riquí</h3>
+          <p data-es="Camarón fresco, pepino, tomate, cebolla y cilantro, caldudito en salsa de chiltepín.">Fresh shrimp, cucumber, tomato, onion and cilantro in a brothy chiltepín salsa.</p>
         </div>
         <div class="dish">
-          <h3 data-es="Ceviche de pescado">Fish ceviche</h3>
-          <p data-es="Pescado fresco finamente picado, limón y verdura crujiente.">Finely chopped fresh fish, lime, and crisp vegetables.</p>
+          <h3 data-es="Ceviche de pescado estilo Mazatlán">Mazatlán-style fish ceviche</h3>
+          <p data-es="Ceviche de sierra estilo Mazatlán.">Sierra fish ceviche the way they make it in Mazatlán.</p>
         </div>
         <div class="dish">
-          <h3 data-es="Ceviche mixto">Mixed ceviche</h3>
-          <p data-es="Camarón y pescado juntos, para los que quieren de todo.">Shrimp and fish together, for guests who want a bit of everything.</p>
+          <h3 data-es="Ceviche Doña Petra">Ceviche Doña Petra</h3>
+          <p data-es="Camarón fresco, trocitos de mango, pepino, cebolla y cilantro en una salsita verde.">Fresh shrimp, bits of mango, cucumber, onion and cilantro in a green salsa.</p>
         </div>
         <div class="dish">
-          <h3>Aguachile</h3>
-          <p data-es="Camarón en salsa de limón y chile, con pepino y cebolla morada. Picosito.">Shrimp in a lime and chile sauce with cucumber and red onion. It has a kick.</p>
+          <h3 data-es="Aguachiles">Aguachiles</h3>
+          <p data-es="De serrano verde, negro de chiltepín o habanero tatemado. Tú eliges qué tan picoso.">Green serrano, black chiltepín, or charred habanero. Pick your heat.</p>
         </div>
         <div class="dish">
-          <h3 data-es="Tostadas y totopos">Tostadas and chips</h3>
-          <p data-es="Servido en tostada o en vaso, con salsas y limones al lado.">Served on a tostada or in a cup, with salsas and limes on the side.</p>
+          <h3 data-es="Tostaditas">Tostadas</h3>
+          <p data-es="La Mixta, de pulpo, de atún fresco con ponzu o de camarón cocido en salsita negra.">La Mixta, octopus, fresh tuna with ponzu, or cooked shrimp in salsa negra.</p>
         </div>
         <div class="dish">
-          <h3>Aguas frescas</h3>
-          <p data-es="Bebidas frescas de la casa para acompañar.">House-made cold drinks to go with it.</p>
+          <h3 data-es="Aguas frescas">Aguas frescas</h3>
+          <p data-es="Horchata, jamaica y limonada para acompañar.">Horchata, jamaica and limonada to go with it.</p>
         </div>
       </div>
       <p class="menu-note" data-es="¿Alergias o invitados que no comen mariscos? Avísanos al cotizar y lo platicamos.">Allergies, or guests who don't eat seafood? Tell us when you ask for a quote and we'll talk it through.</p>
@@ -480,13 +480,13 @@
     <div class="wrap">
       <div class="about-card">
         <div>
-          <span class="eyebrow" style="color:var(--teal-deep)" data-es="Nuestra historia">Our story</span>
-          <h2 data-es="De la familia de El Ricky.">From the El Ricky family.</h2>
-          <p data-es="El Ricky Catering nace del restaurante El Ricky. Es el mismo ceviche de la casa, ahora en un tráiler que llega hasta tu evento.">El Ricky Catering comes from El Ricky, the restaurant. It's the same house ceviche, now in a trailer that comes to your event.</p>
+          <span class="eyebrow" style="color:var(--coral)" data-es="Nuestra historia">Our story</span>
+          <h2 data-es="De la familia de El Riqui.">From the El Riqui family.</h2>
+          <p data-es="El Riqui es una marisquería inspirada en las carretas de mariscos de México, con sabor estilo Sinaloa. El Riqui Catering lleva esos mismos ceviches y aguachiles en un tráiler hasta tu evento.">El Riqui is a marisquería inspired by Mexico's street-side seafood carts, with Sinaloa-style flavor. El Riqui Catering brings the same ceviches and aguachiles to your event in a trailer.</p>
           <a class="btn ghost" id="restaurant-link" href="#" target="_blank" rel="noopener" hidden data-es="Visita el restaurante">Visit the restaurant</a>
         </div>
         <div class="stamp" aria-hidden="true">
-          <div><b>El Ricky</b><small data-es="Ceviche de la casa">House ceviche</small></div>
+          <div><b>El Riqui</b><small>Riquísimo y fresco</small></div>
         </div>
       </div>
     </div>
@@ -591,8 +591,8 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year"></span> El Ricky Catering</span>
-    <span data-es="Tráiler de ceviche para eventos">Ceviche trailer for events</span>
+    <span>© <span id="year"></span> El Riqui Catering</span>
+    <span data-es="Mariscos de carreta para tu evento">Mariscos de carreta for your event</span>
   </div>
 </footer>
 
@@ -627,8 +627,8 @@ function setLang(next) {
   translatable.forEach((el) => { el.innerHTML = el.dataset[lang]; });
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.title = lang === 'es'
-    ? 'El Ricky Catering — Tráiler de ceviche para tu evento'
-    : 'El Ricky Catering — Ceviche trailer for your event';
+    ? 'El Riqui Catering — Tráiler de ceviche para tu evento'
+    : 'El Riqui Catering — Ceviche trailer for your event';
   const area = lang === 'es' ? SITE.serviceAreaEs : SITE.serviceAreaEn;
   if (area) $('#area-text').textContent = area;
   $('#form-note').textContent = SITE.whatsapp
@@ -637,7 +637,7 @@ function setLang(next) {
       ? (lang === 'es' ? 'Se abre tu correo con el mensaje listo para enviar.' : 'This opens your email with the message ready to send.')
       : '';
   $('#form-msg').hidden = true;
-  try { localStorage.setItem('elricky-lang', lang); } catch (e) {}
+  try { localStorage.setItem('elriqui-lang', lang); } catch (e) {}
 }
 document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
@@ -672,8 +672,8 @@ form.addEventListener('submit', (e) => {
   const v = Object.fromEntries(new FormData(form));
   const optText = (id) => { const o = $(id).selectedOptions[0]; return o ? o.textContent : ''; };
   const L = lang === 'es'
-    ? { hi: 'Hola El Ricky, quiero cotizar un evento:', name: 'Nombre', phone: 'Teléfono', date: 'Fecha', guests: 'Invitados', type: 'Evento', pack: 'Paquete', place: 'Lugar', notes: 'Notas' }
-    : { hi: 'Hi El Ricky, I would like a quote for an event:', name: 'Name', phone: 'Phone', date: 'Date', guests: 'Guests', type: 'Event', pack: 'Package', place: 'Location', notes: 'Notes' };
+    ? { hi: 'Hola El Riqui, quiero cotizar un evento:', name: 'Nombre', phone: 'Teléfono', date: 'Fecha', guests: 'Invitados', type: 'Evento', pack: 'Paquete', place: 'Lugar', notes: 'Notas' }
+    : { hi: 'Hi El Riqui, I would like a quote for an event:', name: 'Name', phone: 'Phone', date: 'Date', guests: 'Guests', type: 'Event', pack: 'Package', place: 'Location', notes: 'Notes' };
   const lines = [
     L.hi, '',
     L.name + ': ' + v.name, L.phone + ': ' + v.phone, L.date + ': ' + v.date, L.guests + ': ' + v.guests,
@@ -694,7 +694,7 @@ form.addEventListener('submit', (e) => {
 
 /* ---------- start ---------- */
 let saved = null;
-try { saved = localStorage.getItem('elricky-lang'); } catch (e) {}
+try { saved = localStorage.getItem('elriqui-lang'); } catch (e) {}
 setLang(saved || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'));
 </script>
 </body>

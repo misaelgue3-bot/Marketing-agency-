@@ -116,6 +116,16 @@
   @media (max-width: 860px) { .sticker { left: 6px; } }
   .hero .lede { font-size: 1.2rem; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .quick {
+    margin-top: 30px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--coral); padding: 18px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;
+    max-width: 600px;
+  }
+  .quick label { display: block; font: 400 1.25rem/1.1 var(--script); color: var(--coral); margin: 0 0 6px 2px; }
+  .quick input { padding: 12px; font-size: 1.05rem; }
+  .quick .btn { box-shadow: 3px 3px 0 var(--ink); padding: 15px 20px; white-space: nowrap; }
+  .quick + .cta-row { margin-top: 18px; }
+  @media (max-width: 520px) { .quick { grid-template-columns: 1fr 1fr; } .quick .btn { grid-column: 1 / -1; } }
   .ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-weight: 500; font-size: .95rem; }
   .ticks li::before { content: "✓"; color: var(--sun); font-weight: 700; margin-right: 7px; }
   .hero-art { position: relative; }
@@ -258,6 +268,13 @@
     border: 2px solid var(--ink); border-radius: 10px; padding: 13px 14px;
   }
   textarea { min-height: 96px; resize: vertical; }
+  form .field label { color: var(--ink); }
+  .field .hint { font-weight: 400; color: var(--ink-soft); font-size: .82rem; }
+  .more { grid-column: 1 / -1; border: 0; }
+  .more summary { padding: 6px 30px 6px 0; font: 700 .98rem/1.3 var(--body); color: var(--ocean); }
+  .more summary::after { color: var(--coral); font-size: 1.3rem; right: auto; margin-left: 10px; position: static; transform: none; display: inline; }
+  .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 12px; }
+  @media (max-width: 520px) { .more-grid { grid-template-columns: 1fr; } }
   form .btn { grid-column: 1 / -1; width: 100%; background: var(--coral); color: #fff; }
   .form-note { grid-column: 1 / -1; font-size: .88rem; color: var(--ink-soft); text-align: center; }
   .form-msg { grid-column: 1 / -1; background: var(--sun); border: 2px solid var(--ink); border-radius: 10px; padding: 12px 14px; font-weight: 500; font-size: .95rem; }
@@ -322,8 +339,19 @@
         <span class="eyebrow" data-es="Mariscos de carreta para tu evento">Mariscos de carreta, at your event</span>
         <h1 data-es="Ceviche fresco, <em>directo a tu fiesta.</em>">Fresh ceviche, <em>rolled up to your party.</em></h1>
         <p class="lede" data-es="El Riqui llega a tu evento con su tráiler de mariscos estilo Sinaloa. Preparamos ceviches y aguachiles ahí mismo, los servimos a tus invitados y dejamos todo limpio. Tú solo disfruta.">El Riqui pulls up to your event with our Sinaloa-style seafood trailer. We make ceviches and aguachiles fresh on the spot, serve your guests, and clean up after. You just enjoy the party.</p>
+        <form class="quick" id="quick-form" novalidate aria-label="Quick quote">
+          <div>
+            <label for="q-guests" data-es="¿Cuántas personas?">How many people?</label>
+            <input id="q-guests" type="number" min="1" inputmode="numeric" placeholder="50">
+          </div>
+          <div>
+            <label for="q-date" data-es="¿Qué día?">What day?</label>
+            <input id="q-date" type="date">
+          </div>
+          <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
+        </form>
         <div class="cta-row">
-          <a class="btn" href="#quote" data-es="Cotiza tu evento">Get a quote for your event</a>
+          <a class="btn" id="hero-book" href="#quote" data-es="Cotiza tu evento" hidden>Get a quote for your event</a>
           <a class="btn ghost" href="#menu" data-es="Ver el menú">See the menu</a>
         </div>
         <ul class="ticks">
@@ -556,7 +584,7 @@
       <div>
         <span class="eyebrow" data-es="Cotiza tu evento">Get a quote</span>
         <h2 data-es="Cuéntanos de tu fiesta.">Tell us about your party.</h2>
-        <p class="lede" data-es="Llena el formulario y te respondemos con disponibilidad y precio.">Fill out the form and we'll get back to you with availability and a price.</p>
+        <p class="lede" data-es="Solo lo básico: cuántas personas, qué día y dónde. Te respondemos con disponibilidad y precio.">Just the basics: how many people, what day, and where. We get back to you with availability and a price.</p>
         <div class="direct" id="direct" hidden>
           <span data-es="¿Prefieres hablar directo?">Rather talk directly?</span>
           <a id="phone-link" href="#" hidden></a>
@@ -567,48 +595,53 @@
 
       <form id="quote-form" novalidate>
         <div class="field">
+          <label for="f-guests" data-es="¿Cuántas personas?">How many people?</label>
+          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="50" required>
+        </div>
+        <div class="field">
+          <label for="f-date" data-es="¿Qué día?">What day?</label>
+          <input id="f-date" name="date" type="date" required>
+        </div>
+        <div class="field full">
+          <label for="f-place" data-es="¿En qué ciudad?">What city?</label>
+          <input id="f-place" name="place" autocomplete="address-level2" placeholder="Ontario, Fontana, Riverside…" required>
+        </div>
+        <div class="field">
           <label for="f-name" data-es="Tu nombre">Your name</label>
           <input id="f-name" name="name" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="f-phone" data-es="Teléfono">Phone</label>
+          <label for="f-phone" data-es="Tu teléfono">Your phone</label>
           <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
         </div>
-        <div class="field">
-          <label for="f-date" data-es="Fecha del evento">Event date</label>
-          <input id="f-date" name="date" type="date" required>
-        </div>
-        <div class="field">
-          <label for="f-guests" data-es="Número de invitados">Number of guests</label>
-          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" required>
-        </div>
-        <div class="field">
-          <label for="f-type" data-es="Tipo de evento">Type of event</label>
-          <select id="f-type" name="type">
-            <option value="Wedding" data-es="Boda">Wedding</option>
-            <option value="Birthday" data-es="Cumpleaños">Birthday</option>
-            <option value="Quinceañera">Quinceañera</option>
-            <option value="Company event" data-es="Evento de empresa">Company event</option>
-            <option value="Other" data-es="Otro">Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-pack" data-es="Paquete">Package</label>
-          <select id="f-pack" name="pack">
-            <option value="Not sure yet" data-es="Aún no sé">Not sure yet</option>
-            <option>La Fiestita</option>
-            <option>La Pachanga</option>
-            <option>El Fiestón</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="f-place" data-es="Ciudad o dirección del evento">City or address of the event</label>
-          <input id="f-place" name="place" autocomplete="street-address" required>
-        </div>
-        <div class="field full">
-          <label for="f-notes" data-es="Algo más que debamos saber (opcional)">Anything else we should know (optional)</label>
-          <textarea id="f-notes" name="notes"></textarea>
-        </div>
+        <details class="more" id="more">
+          <summary data-es="Más detalles (opcional)">More details (optional)</summary>
+          <div class="more-grid">
+            <div class="field">
+              <label for="f-type" data-es="Tipo de evento">Type of event</label>
+              <select id="f-type" name="type">
+                <option value="Not sure yet" data-es="Otro / aún no sé">Other / not sure</option>
+                <option value="Wedding" data-es="Boda">Wedding</option>
+                <option value="Birthday" data-es="Cumpleaños">Birthday</option>
+                <option value="Quinceañera">Quinceañera</option>
+                <option value="Company event" data-es="Evento de empresa">Company event</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-pack" data-es="Paquete">Package</label>
+              <select id="f-pack" name="pack">
+                <option value="Not sure yet" data-es="Aún no sé">Not sure yet</option>
+                <option>La Fiestita</option>
+                <option>La Pachanga</option>
+                <option>El Fiestón</option>
+              </select>
+            </div>
+            <div class="field full" style="grid-column: 1 / -1">
+              <label for="f-notes" data-es="Algo más que debamos saber">Anything else we should know</label>
+              <textarea id="f-notes" name="notes"></textarea>
+            </div>
+          </div>
+        </details>
         <p class="form-msg" id="form-msg" role="alert" hidden></p>
         <button class="btn" type="submit" id="submit-btn" data-es="Enviar cotización">Send my quote request</button>
         <p class="form-note" id="form-note"></p>
@@ -667,6 +700,8 @@ if (SITE.bookingUrl) {
   $('#booking-link').href = SITE.bookingUrl;
   $('#quote-form').hidden = true;
   $('#booking').hidden = false;
+  $('#quick-form').hidden = true;
+  $('#hero-book').hidden = false;
   const labels = {
     'Cotizar': ['Book now', 'Reservar'],
     'Cotiza tu evento': ['Book your date', 'Reserva tu fecha'],
@@ -718,9 +753,21 @@ $('#year').textContent = new Date().getFullYear();
 /* ---------- quote form ---------- */
 const form = $('#quote-form');
 const today = new Date();
-$('#f-date').min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const todayIso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$('#f-date').min = todayIso;
+$('#q-date').min = todayIso;
 
-document.querySelectorAll('[data-pack]').forEach((a) => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; }));
+/* quick quote in the hero: carries people and day down to the form */
+$('#quick-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if ($('#q-guests').value) $('#f-guests').value = $('#q-guests').value;
+  if ($('#q-date').value) $('#f-date').value = $('#q-date').value;
+  $('#quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const next = ['#f-guests', '#f-date', '#f-place', '#f-name', '#f-phone'].map((id) => $(id)).find((el) => !el.value);
+  setTimeout(() => (next || $('#submit-btn')).focus({ preventScroll: true }), 450);
+});
+
+document.querySelectorAll('[data-pack]').forEach((a) => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; $('#more').open = true; }));
 
 function showMsg(en, es) { const m = $('#form-msg'); m.textContent = lang === 'es' ? es : en; m.hidden = false; }
 
@@ -729,7 +776,7 @@ form.addEventListener('submit', (e) => {
   $('#form-msg').hidden = true;
   const bad = [...form.elements].find((el) => el.willValidate && !el.checkValidity());
   if (bad) {
-    showMsg('Please fill in the highlighted field so we can quote your event.', 'Completa el campo marcado para poder cotizar tu evento.');
+    showMsg('Please fill in this one so we can quote your event.', 'Completa este dato para poder cotizar tu evento.');
     bad.focus();
     return;
   }

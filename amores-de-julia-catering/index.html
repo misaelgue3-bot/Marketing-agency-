@@ -426,8 +426,8 @@
       <img src="https://losamoresdejulia.com/assets/amores-restaurant-horizontal.webp" alt="Los Amores de Julia" width="150" height="48"><span>Catering</span>
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#how" data-es="Cómo funciona">How it works</a>
       <a href="#menu" data-es="Guisos">Guisos</a>
+      <a href="#how" data-es="Cómo funciona">How it works</a>
       <a href="#kitchen" data-es="La cocina">The kitchen</a>
       <a href="#faq" data-es="Preguntas">FAQ</a>
     </nav>
@@ -458,7 +458,7 @@
             <label for="q-date" data-es="¿Qué día?">What day?</label>
             <span class="date-wrap empty"><input id="q-date" type="date"><span class="ph" data-es="Elige un día">Pick a day</span></span>
           </div>
-          <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
+          <button class="btn" type="submit" data-es="Siguiente: tus guisos">Next: pick guisos</button>
         </form>
         <div class="cta-row">
           <a class="btn" id="hero-book" href="#quote" data-es="Cotiza tu evento" hidden>Get a quote for your event</a>
@@ -489,29 +489,6 @@
       </div>
     </div>
     <div class="sarape" aria-hidden="true"></div>
-  </section>
-
-  <!-- ---------- HOW IT WORKS ---------- -->
-  <section id="how">
-    <div class="wrap">
-      <span class="eyebrow" data-es="Cómo funciona">How it works</span>
-      <h2 data-es="Un momento, amores.">Un momento, amores.</h2>
-      <p class="lede" data-es="Tres pasos y tu fiesta tiene comida de Los Amores de Julia.">Three steps and your party has Los Amores de Julia food.</p>
-      <div class="steps">
-        <div class="step">
-          <h3 data-es="Cuéntanos de tu evento">Tell us about your event</h3>
-          <p data-es="Cuántas personas, qué día y dónde. Te respondemos con una cotización clara.">How many people, what day, and where. We reply with a clear quote.</p>
-        </div>
-        <div class="step">
-          <h3 data-es="Escoge tus guisos">Pick your guisos</h3>
-          <p data-es="Hasta 6. El arroz y los frijoles cuentan como guisos. Te ayudamos a calcular cuánto necesitas.">Up to 6. Rice and beans count as picks. We help you work out how much you need.</p>
-        </div>
-        <div class="step">
-          <h3 data-es="Tu comida, lista">Your food, ready</h3>
-          <p data-es="Cocinamos el día de tu evento y lo llevamos con tortillas hechas a mano, listo para servir.">We cook on the day of your event and bring it with handmade tortillas, ready to serve.</p>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ---------- GUISOS: the restaurant's 7 guisos (from Misa, Dec 17). Up to 6 picks; rice and beans count. Photos are free Wikimedia Commons stand-ins, credited in the footer. ---------- -->
@@ -565,6 +542,99 @@
       <p class="photo-note" data-es="Fotos de muestra. Las cambiamos por fotos de la cocina de Los Amores de Julia.">Sample photos. We will swap in photos from the Los Amores de Julia kitchen.</p>
 
       <p class="menu-note" data-es="¿Alergias, invitados vegetarianos o algo especial? Avísanos al cotizar y lo platicamos.">Allergies, vegetarian guests, or something special in mind? Tell us when you ask for a quote and we'll talk it through.</p>
+    </div>
+  </section>
+
+  <!-- ---------- QUOTE ---------- -->
+  <section id="quote" class="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <span class="eyebrow" data-es="Cotiza tu evento">Get a quote</span>
+        <h2 data-es="Cuéntanos de tu fiesta.">Tell us about your party.</h2>
+        <p class="lede" data-es="Solo lo básico: cuántas personas, qué día y dónde. Te respondemos con disponibilidad y precio.">Just the basics: how many people, what day, and where. We get back to you with availability and a price.</p>
+        <div class="direct" id="direct" hidden>
+          <span data-es="¿Prefieres hablar directo?">Rather talk directly?</span>
+          <a id="phone-link" href="#" hidden></a>
+          <a id="email-link" href="#" hidden></a>
+          <a id="ig-link" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+        </div>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <div class="order-box" id="order-box" hidden></div>
+        <div class="field">
+          <label for="f-guests" data-es="¿Cuántas personas?">How many people?</label>
+          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50" required>
+        </div>
+        <div class="field">
+          <label for="f-date" data-es="¿Qué día?">What day?</label>
+          <span class="date-wrap empty"><input id="f-date" name="date" type="date" required><span class="ph" data-es="Elige un día">Pick a day</span></span>
+        </div>
+        <div class="field full">
+          <label for="f-place" data-es="¿En qué ciudad?">What city?</label>
+          <input id="f-place" name="place" autocomplete="address-level2" placeholder="Rancho Cucamonga, Pico Rivera…" required>
+        </div>
+        <div class="field">
+          <label for="f-name" data-es="Tu nombre">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone" data-es="Tu teléfono">Your phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <details class="more" id="more">
+          <summary data-es="Más detalles (opcional)">More details (optional)</summary>
+          <div class="more-grid">
+            <div class="field">
+              <label for="f-type" data-es="Tipo de evento">Type of event</label>
+              <select id="f-type" name="type">
+                <option value="Not sure yet" data-es="Otro / aún no sé">Other / not sure</option>
+                <option value="Wedding" data-es="Boda">Wedding</option>
+                <option value="Birthday" data-es="Cumpleaños">Birthday</option>
+                <option value="Quinceañera">Quinceañera</option>
+                <option value="Company event" data-es="Evento de empresa">Company event</option>
+              </select>
+            </div>
+            <div class="field full" style="grid-column: 1 / -1">
+              <label for="f-notes" data-es="Algo más que debamos saber">Anything else we should know</label>
+              <textarea id="f-notes" name="notes"></textarea>
+            </div>
+          </div>
+        </details>
+        <p class="form-msg" id="form-msg" role="alert" hidden></p>
+        <button class="btn" type="submit" id="submit-btn" data-es="Enviar cotización">Send my quote request</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+
+      <!-- Online booking: shown instead of the form when SITE.bookingUrl is set.
+           Bookings land straight on the owner's Google Calendar. -->
+      <div class="booking" id="booking" hidden>
+        <div class="order-box" id="order-box-book" hidden></div>
+        <iframe id="booking-frame" title="Book your event" loading="lazy"></iframe>
+        <p class="booking-alt"><a id="booking-link" href="#" target="_blank" rel="noopener" data-es="Abrir el calendario en otra pestaña">Open the booking calendar in a new tab</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- ---------- HOW IT WORKS ---------- -->
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow" data-es="Cómo funciona">How it works</span>
+      <h2 data-es="Un momento, amores.">Un momento, amores.</h2>
+      <p class="lede" data-es="Tres pasos y tu fiesta tiene comida de Los Amores de Julia.">Three steps and your party has Los Amores de Julia food.</p>
+      <div class="steps">
+        <div class="step">
+          <h3 data-es="Cuéntanos de tu evento">Tell us about your event</h3>
+          <p data-es="Cuántas personas, qué día y dónde. Te respondemos con una cotización clara.">How many people, what day, and where. We reply with a clear quote.</p>
+        </div>
+        <div class="step">
+          <h3 data-es="Escoge tus guisos">Pick your guisos</h3>
+          <p data-es="Hasta 6. El arroz y los frijoles cuentan como guisos. Te ayudamos a calcular cuánto necesitas.">Up to 6. Rice and beans count as picks. We help you work out how much you need.</p>
+        </div>
+        <div class="step">
+          <h3 data-es="Tu comida, lista">Your food, ready</h3>
+          <p data-es="Cocinamos el día de tu evento y lo llevamos con tortillas hechas a mano, listo para servir.">We cook on the day of your event and bring it with handmade tortillas, ready to serve.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -668,76 +738,6 @@
     </div>
   </section>
 
-  <!-- ---------- QUOTE ---------- -->
-  <section id="quote" class="quote">
-    <div class="wrap quote-grid">
-      <div>
-        <span class="eyebrow" data-es="Cotiza tu evento">Get a quote</span>
-        <h2 data-es="Cuéntanos de tu fiesta.">Tell us about your party.</h2>
-        <p class="lede" data-es="Solo lo básico: cuántas personas, qué día y dónde. Te respondemos con disponibilidad y precio.">Just the basics: how many people, what day, and where. We get back to you with availability and a price.</p>
-        <div class="direct" id="direct" hidden>
-          <span data-es="¿Prefieres hablar directo?">Rather talk directly?</span>
-          <a id="phone-link" href="#" hidden></a>
-          <a id="email-link" href="#" hidden></a>
-          <a id="ig-link" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
-        </div>
-      </div>
-
-      <form id="quote-form" novalidate>
-        <div class="order-box" id="order-box" hidden></div>
-        <div class="field">
-          <label for="f-guests" data-es="¿Cuántas personas?">How many people?</label>
-          <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="50" required>
-        </div>
-        <div class="field">
-          <label for="f-date" data-es="¿Qué día?">What day?</label>
-          <span class="date-wrap empty"><input id="f-date" name="date" type="date" required><span class="ph" data-es="Elige un día">Pick a day</span></span>
-        </div>
-        <div class="field full">
-          <label for="f-place" data-es="¿En qué ciudad?">What city?</label>
-          <input id="f-place" name="place" autocomplete="address-level2" placeholder="Rancho Cucamonga, Pico Rivera…" required>
-        </div>
-        <div class="field">
-          <label for="f-name" data-es="Tu nombre">Your name</label>
-          <input id="f-name" name="name" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-phone" data-es="Tu teléfono">Your phone</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-        </div>
-        <details class="more" id="more">
-          <summary data-es="Más detalles (opcional)">More details (optional)</summary>
-          <div class="more-grid">
-            <div class="field">
-              <label for="f-type" data-es="Tipo de evento">Type of event</label>
-              <select id="f-type" name="type">
-                <option value="Not sure yet" data-es="Otro / aún no sé">Other / not sure</option>
-                <option value="Wedding" data-es="Boda">Wedding</option>
-                <option value="Birthday" data-es="Cumpleaños">Birthday</option>
-                <option value="Quinceañera">Quinceañera</option>
-                <option value="Company event" data-es="Evento de empresa">Company event</option>
-              </select>
-            </div>
-            <div class="field full" style="grid-column: 1 / -1">
-              <label for="f-notes" data-es="Algo más que debamos saber">Anything else we should know</label>
-              <textarea id="f-notes" name="notes"></textarea>
-            </div>
-          </div>
-        </details>
-        <p class="form-msg" id="form-msg" role="alert" hidden></p>
-        <button class="btn" type="submit" id="submit-btn" data-es="Enviar cotización">Send my quote request</button>
-        <p class="form-note" id="form-note"></p>
-      </form>
-
-      <!-- Online booking: shown instead of the form when SITE.bookingUrl is set.
-           Bookings land straight on the owner's Google Calendar. -->
-      <div class="booking" id="booking" hidden>
-        <div class="order-box" id="order-box-book" hidden></div>
-        <iframe id="booking-frame" title="Book your event" loading="lazy"></iframe>
-        <p class="booking-alt"><a id="booking-link" href="#" target="_blank" rel="noopener" data-es="Abrir el calendario en otra pestaña">Open the booking calendar in a new tab</a></p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -888,6 +888,11 @@ $('#quick-form').addEventListener('submit', (e) => {
   e.preventDefault();
   if ($('#q-guests').value) $('#f-guests').value = $('#q-guests').value;
   if ($('#q-date').value) { $('#f-date').value = $('#q-date').value; syncDate($('#f-date')); }
+  if (!picks.length) {
+    $('#menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => toast(T('Now tap the guisos you want · up to 6', 'Ahora toca los guisos que quieres · hasta 6')), 500);
+    return;
+  }
   $('#quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const next = ['#f-guests', '#f-date', '#f-place', '#f-name', '#f-phone'].map((id) => $(id)).find((el) => !el.value);
   setTimeout(() => (next || $('#submit-btn')).focus({ preventScroll: true }), 450);

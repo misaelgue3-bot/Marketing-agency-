@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/chef-misael.jpg">
 <meta name="theme-color" content="#0A0B0A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230C0A09'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%2339FF14' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230C0A09'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23CCFF00' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,8 +26,8 @@
     --muted: #A9B0AB;
     --dim: #737A75;
     --accent: #FFFFFF;       /* main: white */
-    --accent-soft: #39FF14;  /* hover: neon */
-    --neon: #39FF14;         /* neon green accents */
+    --accent-soft: #CCFF00;  /* hover: neon */
+    --neon: #CCFF00;         /* neon green accents */
     --wine: #1E3A16;
     --line: rgba(255, 255, 255, .22);
     --line-2: rgba(255, 255, 255, .08);
@@ -330,7 +330,7 @@
   .lede { color: var(--muted); }
 
   .eyebrow { gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
-    background: rgba(57, 255, 20, .06); font-size: .68rem; letter-spacing: .16em; margin-bottom: 22px; }
+    background: rgba(204, 255, 0, .06); font-size: .68rem; letter-spacing: .16em; margin-bottom: 22px; }
   .eyebrow::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
   .btn { border-radius: 999px; text-transform: none; letter-spacing: -.005em; font: 600 .98rem/1 var(--body); padding: 18px 28px;
@@ -354,7 +354,7 @@
   .hero-media::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(90deg, var(--bg) 0%, rgba(10, 11, 10, .55) 32%, rgba(10, 11, 10, 0) 70%),
                 linear-gradient(0deg, var(--bg) 0%, rgba(10, 11, 10, 0) 30%),
-                radial-gradient(60% 50% at 60% 80%, rgba(57, 255, 20, .10), transparent 70%); }
+                radial-gradient(60% 50% at 60% 80%, rgba(204, 255, 0, .10), transparent 70%); }
   .hero-grid { display: block; }
   .hero-grid > div { max-width: 640px; }
   .hero h1 { font-size: clamp(3rem, 7vw, 5.9rem); font-weight: 800; letter-spacing: -.045em; line-height: .96; }
@@ -386,7 +386,7 @@
   .pack img { filter: saturate(1.05) contrast(1.1) brightness(.8) sepia(0); transition: transform .5s ease; }
   .pack:hover img { transform: scale(1.03); }
   .pack h3 { font-size: 1.7rem; }
-  .pack.featured { border-color: var(--accent); box-shadow: 0 30px 60px -30px rgba(57, 255, 20, .35); }
+  .pack.featured { border-color: var(--accent); box-shadow: 0 30px 60px -30px rgba(204, 255, 0, .35); }
   .pack li::before { width: 6px; height: 6px; border-radius: 50%; top: .65em; }
 
   .menu-grid { border-top: 0; gap: 14px; }
@@ -426,19 +426,19 @@
   .foot-brand b { font: 800 1.9rem/1 var(--display); letter-spacing: -.04em; }
   /* ================= NEON ACCENTS =================
      White carries buttons and labels; neon green marks highlights. */
-  em, .hero h1 em { color: var(--neon); text-shadow: 0 0 24px rgba(57, 255, 20, .35); }
-  .eyebrow { color: var(--text); border-color: rgba(57, 255, 20, .35); }
+  em, .hero h1 em { color: var(--neon); text-shadow: 0 0 24px rgba(204, 255, 0, .35); }
+  .eyebrow { color: var(--text); border-color: rgba(204, 255, 0, .35); }
   .eyebrow::before, .ticks li::before, .ticker span::after, .two-lists li::before, .pack li::before {
     background: var(--neon); box-shadow: 0 0 10px var(--neon); }
   .step::before { -webkit-text-stroke-color: var(--neon); }
   .pack.featured { border-color: var(--neon); }
   .pack .size, .timeline b, summary::after, .cart-bar svg, .added-note { color: var(--neon); }
   .btn:hover, .add-btn.on:hover, .pack .add-btn:hover, .cart-bar .go:hover { background: var(--neon); border-color: var(--neon); color: #0A0B0A;
-    box-shadow: 0 0 26px -4px rgba(57, 255, 20, .6); }
+    box-shadow: 0 0 26px -4px rgba(204, 255, 0, .6); }
   .btn.ghost:hover { background: transparent; color: var(--neon); border-color: var(--neon); box-shadow: none; }
   .add-btn:hover { border-color: var(--neon); color: var(--neon); }
   :focus-visible, input:focus, select:focus, textarea:focus { outline-color: var(--neon); border-color: var(--neon); }
-  .cart-bar { border-color: rgba(57, 255, 20, .5); }
+  .cart-bar { border-color: rgba(204, 255, 0, .5); }
   .lang button[aria-pressed="true"] { background: var(--accent); color: #0A0B0A; }
   ::selection { background: var(--neon); color: #0A0B0A; }
   [hidden] { display: none !important; }

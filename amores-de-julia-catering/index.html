@@ -380,14 +380,16 @@
   .guiso:nth-child(6n+5) { --c: var(--purple); } .guiso:nth-child(6n+6) { --c: var(--yellow); }
   .guiso:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(0,0,0,.25); }
   .guiso:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
-  /* no photos for now (Misa, Dec 18): a talavera-style tile in each card's color */
-  .g-photo { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 7; overflow: hidden; background-color: var(--c);
+  /* generated guiso photos (Misa OK'd, Dec 18); the talavera tile shows while a photo loads */
+  .g-photo { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background-color: var(--c);
     background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.28) 0 5px, transparent 6px),
       radial-gradient(circle at 0 0, rgba(255,255,255,.18) 0 9px, transparent 10px),
       radial-gradient(circle at 100% 100%, rgba(255,255,255,.18) 0 9px, transparent 10px),
       linear-gradient(45deg, transparent 46%, rgba(255,255,255,.14) 47% 53%, transparent 54%),
       linear-gradient(-45deg, transparent 46%, rgba(255,255,255,.14) 47% 53%, transparent 54%);
     background-size: 28px 28px; }
+  .g-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .guiso:hover .g-photo img { transform: scale(1.05); }
   .g-plate { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--c);
     font: 900 1.6rem/1 var(--body); box-shadow: 0 0 0 5px rgba(255,255,255,.35), 0 6px 14px rgba(0,0,0,.2); transition: transform .2s; }
   .guiso:hover .g-plate { transform: scale(1.08) rotate(-6deg); }
@@ -425,11 +427,11 @@
   .qpicks-head b { background: var(--cream); color: var(--navy); border-radius: 999px; padding: 4px 10px; letter-spacing: .04em; }
   .qpicks-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .mini { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px solid #EADBB5; background: #fff; color: var(--navy); font: 700 .9rem/1.1 var(--body); cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
-  .mini { --c: var(--magenta); padding-left: 8px; }
+  .mini { --c: var(--magenta); padding-left: 4px; }
   .mini:nth-child(7n+2) { --c: var(--turq); } .mini:nth-child(7n+3) { --c: var(--orange); } .mini:nth-child(7n+4) { --c: var(--green); }
   .mini:nth-child(7n+5) { --c: var(--purple); } .mini:nth-child(7n+6) { --c: #E0A800; } .mini:nth-child(7n+7) { --c: var(--cobalt); }
-  .mini .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--c); margin: 6px 2px 6px 4px; }
-  .mini.picked .dot { background: #fff; box-shadow: 0 0 0 3px var(--c), 0 0 0 4px #fff; }
+  .mini .dot { width: 28px; height: 28px; border-radius: 50%; background-color: var(--c); background-size: cover; background-position: center; flex: none; box-shadow: 0 0 0 2px var(--c); margin: 0; }
+  .mini.picked .dot { box-shadow: 0 0 0 2px #fff; }
   .mini:hover { border-color: var(--magenta); }
   .mini:active { transform: scale(.96); }
   .mini.picked { background: var(--magenta); border-color: var(--magenta); color: #fff; }
@@ -494,13 +496,13 @@
             <div class="qpicks-head"><span data-es="Tus guisos · toca hasta 6">Your guisos · tap up to 6</span><b id="qpicks-count">0/6</b></div>
             <p class="qwarn" id="qwarn" hidden data-es="Toca al menos un guiso para seguir.">Tap at least one guiso to continue.</p>
             <div class="qpicks-row">
-            <button type="button" class="mini" data-pick="lengua" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Lengua</span></button>
-            <button type="button" class="mini" data-pick="birria" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Birria</span></button>
-            <button type="button" class="mini" data-pick="costillas" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Costillas</span></button>
-            <button type="button" class="mini" data-pick="chicharron" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Chicharrón</span></button>
-            <button type="button" class="mini" data-pick="mole" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Mole negro</span></button>
-            <button type="button" class="mini" data-pick="frijoles" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Frijoles puercos</span></button>
-            <button type="button" class="mini" data-pick="arroz" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span data-es="Arroz rojo">Red rice</span></button>
+            <button type="button" class="mini" data-pick="lengua" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001848_9143451e-8afd-4863-baa8-95ddc47cec2f.b6301bafa632ecc936b8b50f7fbbfb9bae404e15df2b3b37ee89f8c1b9d422bd.png')"></i><span>Lengua</span></button>
+            <button type="button" class="mini" data-pick="birria" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001845_870f63fd-af27-4fc1-b5fd-130019cb014c.b70b447b500a3ee568dbd83609d32ec56c95218774391a2d4ee031bbde990774.png')"></i><span>Birria</span></button>
+            <button type="button" class="mini" data-pick="costillas" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001847_8de0884f-4b73-49bf-a862-3427d33fb92c.eb500e6c195f13a2b9f1da113d22ff318997131391053fe9c47232d8bc2dba72.png')"></i><span>Costillas</span></button>
+            <button type="button" class="mini" data-pick="chicharron" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001848_323eefb0-f96b-4895-85b5-ded426b23a23.5e4c63b4031a89ea7340afebb702f50e6b0ceb4c704af2916dbba7811900f785.png')"></i><span>Chicharrón</span></button>
+            <button type="button" class="mini" data-pick="mole" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001847_09ae67fe-7f35-4b64-bf8b-6c39cd0d86f9.c6f7a6dc6a386fca94932409af617e15fbefc15af44e04a8c7268db4fde53488.png')"></i><span>Mole negro</span></button>
+            <button type="button" class="mini" data-pick="frijoles" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001846_3363d706-4064-4b92-9736-a89e1ec4e1c9.bad649db71b6426ccf702e5d043f88c4e4171a441bfe8761bbd0afb1a2afec95.png')"></i><span>Frijoles puercos</span></button>
+            <button type="button" class="mini" data-pick="arroz" aria-pressed="false"><i class="dot" aria-hidden="true" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001846_5304ce08-785d-400b-a686-614b318b74be.4ce163db0bd863d27f5e3857c629c94eecd8b13dcaffa535f769013a1dc58d27.png')"></i><span data-es="Arroz rojo">Red rice</span></button>
             </div>
           </div>
           <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
@@ -550,31 +552,31 @@
 
       <div class="guisos-grid" id="guisos-grid">
           <button type="button" class="guiso" data-pick="lengua" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001848_9143451e-8afd-4863-baa8-95ddc47cec2f.b6301bafa632ecc936b8b50f7fbbfb9bae404e15df2b3b37ee89f8c1b9d422bd.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Lengua de res en salsa verde</span><span class="g-desc" data-es="Lengua de res cocida hasta quedar suavecita, en salsa verde de tomatillo.">Beef tongue, slow-cooked until tender, in green tomatillo salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="birria" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001845_870f63fd-af27-4fc1-b5fd-130019cb014c.b70b447b500a3ee568dbd83609d32ec56c95218774391a2d4ee031bbde990774.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Birria</span><span class="g-desc" data-es="Carne guisada lentamente en adobo de chiles y especias.">Meat slow-braised in a chile and spice adobo.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="costillas" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001847_8de0884f-4b73-49bf-a862-3427d33fb92c.eb500e6c195f13a2b9f1da113d22ff318997131391053fe9c47232d8bc2dba72.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Costillas de res en salsa verde</span><span class="g-desc" data-es="Costillas de res guisadas en salsa verde de tomatillo.">Beef ribs simmered in green tomatillo salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="chicharron" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001848_323eefb0-f96b-4895-85b5-ded426b23a23.5e4c63b4031a89ea7340afebb702f50e6b0ceb4c704af2916dbba7811900f785.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Chicharrón de puerco en salsa chipotle</span><span class="g-desc" data-es="Chicharrón de puerco guisado en salsa de chipotle.">Pork chicharrón simmered in a smoky chipotle salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="mole" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001847_09ae67fe-7f35-4b64-bf8b-6c39cd0d86f9.c6f7a6dc6a386fca94932409af617e15fbefc15af44e04a8c7268db4fde53488.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Pollo en mole negro</span><span class="g-desc" data-es="Pollo bañado en mole negro.">Chicken in a dark, rich mole negro.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="frijoles" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001846_3363d706-4064-4b92-9736-a89e1ec4e1c9.bad649db71b6426ccf702e5d043f88c4e4171a441bfe8761bbd0afb1a2afec95.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Frijoles puercos</span><span class="g-desc" data-es="Frijoles guisados con puerco y chorizo. Cuentan como un guiso.">Beans cooked with pork and chorizo. Counts as one pick.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="arroz" aria-pressed="false">
-            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3D4USPACjzcQq0GyqBl8c7xTGWz/hf_20261218_001846_5304ce08-785d-400b-a686-614b318b74be.4ce163db0bd863d27f5e3857c629c94eecd8b13dcaffa535f769013a1dc58d27.png" alt="" loading="lazy" decoding="async" width="1376" height="768"><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name" data-es="Arroz rojo">Red rice</span><span class="g-desc" data-es="Arroz guisado en jitomate. Cuenta como un guiso.">Rice cooked in tomato. Counts as one pick.</span><span class="g-cta"></span></span>
           </button>
       </div>

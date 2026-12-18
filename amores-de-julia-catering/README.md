@@ -16,7 +16,7 @@ Open `index.html` and edit the `SITE` block near the bottom:
 Also confirm:
 
 - The guisos list holds the restaurant's 7 guisos (lengua, birria, costillas, chicharrón en chipotle, pollo en mole negro, frijoles puercos, arroz rojo). To change one, edit its card in the GUISOS section and the matching `ITEMS` entry in the script.
-- Guiso cards have no photos for now (Misa asked to drop the stand-ins). Each card shows a colored talavera-style tile. Add the kitchen's own photos (or generated ones) when they are ready.
+- Guiso cards and the hero buttons use 7 photos generated with Higgsfield (Misa OK'd 3.5 credits, Dec 18). They load from Higgsfield's image host; swap in the kitchen's own photos anytime. The talavera tile shows while a photo loads.
 - Whether rice and beans are one pick together or one pick each (now: one each).
 - Whether catering is drop-off, or includes staff to serve.
 

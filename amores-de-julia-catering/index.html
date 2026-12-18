@@ -380,9 +380,18 @@
   .guiso:nth-child(6n+5) { --c: var(--purple); } .guiso:nth-child(6n+6) { --c: var(--yellow); }
   .guiso:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(0,0,0,.25); }
   .guiso:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
-  .g-photo { position: relative; display: block; aspect-ratio: 4 / 3; background: #E9DCC4; overflow: hidden; }
-  .g-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
-  .guiso:hover .g-photo img { transform: scale(1.04); }
+  /* no photos for now (Misa, Dec 18): a talavera-style tile in each card's color */
+  .g-photo { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 7; overflow: hidden; background-color: var(--c);
+    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.28) 0 5px, transparent 6px),
+      radial-gradient(circle at 0 0, rgba(255,255,255,.18) 0 9px, transparent 10px),
+      radial-gradient(circle at 100% 100%, rgba(255,255,255,.18) 0 9px, transparent 10px),
+      linear-gradient(45deg, transparent 46%, rgba(255,255,255,.14) 47% 53%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, rgba(255,255,255,.14) 47% 53%, transparent 54%);
+    background-size: 28px 28px; }
+  .g-plate { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--c);
+    font: 900 1.6rem/1 var(--body); box-shadow: 0 0 0 5px rgba(255,255,255,.35), 0 6px 14px rgba(0,0,0,.2); transition: transform .2s; }
+  .guiso:hover .g-plate { transform: scale(1.08) rotate(-6deg); }
+  .guiso:nth-child(6n+6) .g-plate { color: var(--wine); }
   .g-check { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
     background: rgba(255,255,255,.9); color: transparent; border: 3px solid #fff; font: 900 1.1rem/1 var(--body); box-shadow: 0 3px 10px rgba(0,0,0,.25);
     transition: background .15s, color .15s, transform .2s; }
@@ -416,7 +425,11 @@
   .qpicks-head b { background: var(--cream); color: var(--navy); border-radius: 999px; padding: 4px 10px; letter-spacing: .04em; }
   .qpicks-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .mini { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px solid #EADBB5; background: #fff; color: var(--navy); font: 700 .9rem/1.1 var(--body); cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
-  .mini img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .mini { --c: var(--magenta); padding-left: 8px; }
+  .mini:nth-child(7n+2) { --c: var(--turq); } .mini:nth-child(7n+3) { --c: var(--orange); } .mini:nth-child(7n+4) { --c: var(--green); }
+  .mini:nth-child(7n+5) { --c: var(--purple); } .mini:nth-child(7n+6) { --c: #E0A800; } .mini:nth-child(7n+7) { --c: var(--cobalt); }
+  .mini .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--c); margin: 6px 2px 6px 4px; }
+  .mini.picked .dot { background: #fff; box-shadow: 0 0 0 3px var(--c), 0 0 0 4px #fff; }
   .mini:hover { border-color: var(--magenta); }
   .mini:active { transform: scale(.96); }
   .mini.picked { background: var(--magenta); border-color: var(--magenta); color: #fff; }
@@ -426,7 +439,7 @@
   @keyframes nudge { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   .qwarn { margin: 0 4px 8px; color: var(--magenta); font-weight: 800; font-size: .9rem; }
   .see-photos { font-weight: 800; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 520px) { .mini { font-size: .84rem; padding-right: 10px; } .mini img { width: 30px; height: 30px; } }
+  @media (max-width: 520px) { .mini { font-size: .84rem; padding-right: 10px; } }
 </style>
 </head>
 <body>
@@ -481,13 +494,13 @@
             <div class="qpicks-head"><span data-es="Tus guisos · toca hasta 6">Your guisos · tap up to 6</span><b id="qpicks-count">0/6</b></div>
             <p class="qwarn" id="qwarn" hidden data-es="Toca al menos un guiso para seguir.">Tap at least one guiso to continue.</p>
             <div class="qpicks-row">
-            <button type="button" class="mini" data-pick="lengua" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/TeG_lengua_taco.jpg/120px-TeG_lengua_taco.jpg" width="40" height="40" alt=""><span>Lengua</span></button>
-            <button type="button" class="mini" data-pick="birria" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Plato_de_birria.jpg/120px-Plato_de_birria.jpg" width="40" height="40" alt=""><span>Birria</span></button>
-            <button type="button" class="mini" data-pick="costillas" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg/120px-Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" width="40" height="40" alt=""><span>Costillas</span></button>
-            <button type="button" class="mini" data-pick="chicharron" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Chicharr%C3%B3n_en_salsa_verde.jpg/120px-Chicharr%C3%B3n_en_salsa_verde.jpg" width="40" height="40" alt=""><span>Chicharrón</span></button>
-            <button type="button" class="mini" data-pick="mole" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pollo_Mole_Negro_Restaurante_Terranova.jpg/120px-Pollo_Mole_Negro_Restaurante_Terranova.jpg" width="40" height="40" alt=""><span>Mole negro</span></button>
-            <button type="button" class="mini" data-pick="frijoles" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg/120px-Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" width="40" height="40" alt=""><span>Frijoles puercos</span></button>
-            <button type="button" class="mini" data-pick="arroz" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mexican_rice_and_beans.jpg/120px-Mexican_rice_and_beans.jpg" width="40" height="40" alt=""><span data-es="Arroz rojo">Red rice</span></button>
+            <button type="button" class="mini" data-pick="lengua" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Lengua</span></button>
+            <button type="button" class="mini" data-pick="birria" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Birria</span></button>
+            <button type="button" class="mini" data-pick="costillas" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Costillas</span></button>
+            <button type="button" class="mini" data-pick="chicharron" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Chicharrón</span></button>
+            <button type="button" class="mini" data-pick="mole" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Mole negro</span></button>
+            <button type="button" class="mini" data-pick="frijoles" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>Frijoles puercos</span></button>
+            <button type="button" class="mini" data-pick="arroz" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span data-es="Arroz rojo">Red rice</span></button>
             </div>
           </div>
           <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
@@ -537,36 +550,35 @@
 
       <div class="guisos-grid" id="guisos-grid">
           <button type="button" class="guiso" data-pick="lengua" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/TeG_lengua_taco.jpg/960px-TeG_lengua_taco.jpg" width="480" height="360" loading="lazy" alt="Beef tongue in salsa verde" data-es-alt="Lengua de res en salsa verde"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Lengua de res en salsa verde</span><span class="g-desc" data-es="Lengua de res cocida hasta quedar suavecita, en salsa verde de tomatillo.">Beef tongue, slow-cooked until tender, in green tomatillo salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="birria" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Plato_de_birria.jpg/960px-Plato_de_birria.jpg" width="480" height="360" loading="lazy" alt="A plate of birria with limes and tortillas" data-es-alt="Un plato de birria con limones y tortillas"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Birria</span><span class="g-desc" data-es="Carne guisada lentamente en adobo de chiles y especias.">Meat slow-braised in a chile and spice adobo.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="costillas" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg/960px-Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" width="480" height="360" loading="lazy" alt="Meat stewed in salsa verde" data-es-alt="Carne guisada en salsa verde"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Costillas de res en salsa verde</span><span class="g-desc" data-es="Costillas de res guisadas en salsa verde de tomatillo.">Beef ribs simmered in green tomatillo salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="chicharron" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Chicharr%C3%B3n_en_salsa_verde.jpg/960px-Chicharr%C3%B3n_en_salsa_verde.jpg" width="480" height="360" loading="lazy" alt="Stewed pork chicharrón with beans" data-es-alt="Chicharrón guisado con frijoles"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Chicharrón de puerco en salsa chipotle</span><span class="g-desc" data-es="Chicharrón de puerco guisado en salsa de chipotle.">Pork chicharrón simmered in a smoky chipotle salsa.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="mole" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pollo_Mole_Negro_Restaurante_Terranova.jpg/960px-Pollo_Mole_Negro_Restaurante_Terranova.jpg" width="480" height="360" loading="lazy" alt="Chicken in mole negro with rice" data-es-alt="Pollo en mole negro con arroz"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Pollo en mole negro</span><span class="g-desc" data-es="Pollo bañado en mole negro.">Chicken in a dark, rich mole negro.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="frijoles" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg/960px-Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" width="480" height="360" loading="lazy" alt="A taco of frijoles puercos" data-es-alt="Un taco de frijoles puercos"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name">Frijoles puercos</span><span class="g-desc" data-es="Frijoles guisados con puerco y chorizo. Cuentan como un guiso.">Beans cooked with pork and chorizo. Counts as one pick.</span><span class="g-cta"></span></span>
           </button>
           <button type="button" class="guiso" data-pick="arroz" aria-pressed="false">
-            <span class="g-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mexican_rice_and_beans.jpg/960px-Mexican_rice_and_beans.jpg" width="480" height="360" loading="lazy" alt="Red Mexican rice" data-es-alt="Arroz rojo"><span class="g-check" aria-hidden="true">✓</span></span>
+            <span class="g-photo" aria-hidden="true"><span class="g-plate">♥</span><span class="g-check" aria-hidden="true">✓</span></span>
             <span class="g-body"><span class="g-name" data-es="Arroz rojo">Red rice</span><span class="g-desc" data-es="Arroz guisado en jitomate. Cuenta como un guiso.">Rice cooked in tomato. Counts as one pick.</span><span class="g-cta"></span></span>
           </button>
       </div>
 
-      <p class="photo-note" data-es="Fotos de muestra. Las cambiamos por fotos de la cocina de Los Amores de Julia.">Sample photos. We will swap in photos from the Los Amores de Julia kitchen.</p>
 
       <p class="menu-note" data-es="¿Alergias, invitados vegetarianos o algo especial? Avísanos al cotizar y lo platicamos.">Allergies, vegetarian guests, or something special in mind? Tell us when you ask for a quote and we'll talk it through.</p>
     </div>
@@ -779,7 +791,6 @@
     <span>© <span id="year"></span> Los Amores de Julia Catering</span>
     <span data-es="Restaurante mexicano del Chef Misael Guerrero">Mexican restaurant by Chef Misael Guerrero</span>
   </div>
-  <div class="wrap photo-credits"><span data-es="Fotos de guisos, de Wikimedia Commons:">Guiso photos from Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:TeG_lengua_taco.jpg" rel="noopener" target="_blank">Lengua</a> by RightCowLeftCoast (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Plato_de_birria.jpg" rel="noopener" target="_blank">Birria</a> by Equipo 9mkt (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" rel="noopener" target="_blank">Costillas</a> by ProtoplasmaKid (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Chicharr%C3%B3n_en_salsa_verde.jpg" rel="noopener" target="_blank">Chicharrón</a> by Wotancito (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Pollo_Mole_Negro_Restaurante_Terranova.jpg" rel="noopener" target="_blank">Mole negro</a> by StellarD (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" rel="noopener" target="_blank">Frijoles puercos</a> by ProtoplasmaKid (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Mexican_rice_and_beans.jpg" rel="noopener" target="_blank">Arroz rojo</a> by Maryam S. (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>)</div>
 </footer>
 
 <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>

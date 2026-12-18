@@ -409,6 +409,24 @@
   .cart-list .incl { font-weight: 700; color: var(--orange); font-size: .86rem; text-transform: uppercase; letter-spacing: .06em; }
   .cart-sum { font-weight: 800; color: var(--wine); font-size: .9rem; }
   [hidden] { display: none !important; }
+
+  /* hero guiso picker (round 4): pick right in the quick quote card */
+  .qpicks { grid-column: 1 / -1; border-top: 2px dashed #F1DFB0; padding-top: 12px; }
+  .qpicks-head { display: flex; justify-content: space-between; align-items: center; font: 800 .74rem/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--wine); margin: 0 4px 9px; }
+  .qpicks-head b { background: var(--cream); color: var(--navy); border-radius: 999px; padding: 4px 10px; letter-spacing: .04em; }
+  .qpicks-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mini { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px solid #EADBB5; background: #fff; color: var(--navy); font: 700 .9rem/1.1 var(--body); cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+  .mini img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .mini:hover { border-color: var(--magenta); }
+  .mini:active { transform: scale(.96); }
+  .mini.picked { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+  .mini.picked span::before { content: "✓ "; }
+  .mini.full:not(.picked) { opacity: .45; }
+  .qpicks.nudge { animation: nudge .45s; }
+  @keyframes nudge { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .qwarn { margin: 0 4px 8px; color: var(--magenta); font-weight: 800; font-size: .9rem; }
+  .see-photos { font-weight: 800; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 520px) { .mini { font-size: .84rem; padding-right: 10px; } .mini img { width: 30px; height: 30px; } }
 </style>
 </head>
 <body>
@@ -458,17 +476,26 @@
             <label for="q-date" data-es="¿Qué día?">What day?</label>
             <span class="date-wrap empty"><input id="q-date" type="date"><span class="ph" data-es="Elige un día">Pick a day</span></span>
           </div>
-          <button class="btn" type="submit" data-es="Siguiente: tus guisos">Next: pick guisos</button>
+
+          <div class="qpicks" id="qpicks">
+            <div class="qpicks-head"><span data-es="Tus guisos · toca hasta 6">Your guisos · tap up to 6</span><b id="qpicks-count">0/6</b></div>
+            <p class="qwarn" id="qwarn" hidden data-es="Toca al menos un guiso para seguir.">Tap at least one guiso to continue.</p>
+            <div class="qpicks-row">
+            <button type="button" class="mini" data-pick="lengua" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/TeG_lengua_taco.jpg/120px-TeG_lengua_taco.jpg" width="40" height="40" alt=""><span>Lengua</span></button>
+            <button type="button" class="mini" data-pick="birria" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Plato_de_birria.jpg/120px-Plato_de_birria.jpg" width="40" height="40" alt=""><span>Birria</span></button>
+            <button type="button" class="mini" data-pick="costillas" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg/120px-Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg" width="40" height="40" alt=""><span>Costillas</span></button>
+            <button type="button" class="mini" data-pick="chicharron" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Chicharr%C3%B3n_en_salsa_verde.jpg/120px-Chicharr%C3%B3n_en_salsa_verde.jpg" width="40" height="40" alt=""><span>Chicharrón</span></button>
+            <button type="button" class="mini" data-pick="mole" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pollo_Mole_Negro_Restaurante_Terranova.jpg/120px-Pollo_Mole_Negro_Restaurante_Terranova.jpg" width="40" height="40" alt=""><span>Mole negro</span></button>
+            <button type="button" class="mini" data-pick="frijoles" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg/120px-Tacos_en_Asadero_Acatl%C3%A1n_de_Ju%C3%A1rez_07.jpg" width="40" height="40" alt=""><span>Frijoles puercos</span></button>
+            <button type="button" class="mini" data-pick="arroz" aria-pressed="false"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mexican_rice_and_beans.jpg/120px-Mexican_rice_and_beans.jpg" width="40" height="40" alt=""><span data-es="Arroz rojo">Red rice</span></button>
+            </div>
+          </div>
+          <button class="btn" type="submit" data-es="Cotizar">Get my quote</button>
         </form>
         <div class="cta-row">
           <a class="btn" id="hero-book" href="#quote" data-es="Cotiza tu evento" hidden>Get a quote for your event</a>
-          <a class="btn ghost" href="#menu" data-es="Escoger mis guisos">Pick my guisos</a>
+          <a class="see-photos" href="#menu" data-es="Ver fotos de los guisos ↓">See the guisos with photos ↓</a>
         </div>
-        <ul class="ticks">
-          <li data-es="Hasta 6 guisos">Up to 6 guisos</li>
-          <li data-es="Tortillas hechas a mano">Handmade tortillas</li>
-          <li data-es="Esto sí es amor">Esto sí es amor</li>
-        </ul>
       </div>
 
       <div class="hero-art">
@@ -889,8 +916,8 @@ $('#quick-form').addEventListener('submit', (e) => {
   if ($('#q-guests').value) $('#f-guests').value = $('#q-guests').value;
   if ($('#q-date').value) { $('#f-date').value = $('#q-date').value; syncDate($('#f-date')); }
   if (!picks.length) {
-    $('#menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => toast(T('Now tap the guisos you want · up to 6', 'Ahora toca los guisos que quieres · hasta 6')), 500);
+    const q = $('#qpicks'); q.classList.remove('nudge'); void q.offsetWidth; q.classList.add('nudge');
+    $('#qwarn').hidden = false;
     return;
   }
   $('#quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -943,6 +970,12 @@ function renderCart() {
     d.setAttribute('aria-pressed', on);
     d.querySelector('.g-cta').textContent = on ? T('✓ Picked · tap to remove', '✓ Elegido · toca para quitar') : full ? T('6 picked', 'Ya tienes 6') : T('+ Tap to pick', '+ Toca para escoger');
   });
+  document.querySelectorAll('.mini[data-pick]').forEach((d) => {
+    const on = picks.includes(d.dataset.pick);
+    d.classList.toggle('picked', on); d.classList.toggle('full', full); d.setAttribute('aria-pressed', on);
+  });
+  $('#qpicks-count').textContent = picks.length + '/' + MAX;
+  if (picks.length) $('#qwarn').hidden = true;
   $('#pick-chips').innerHTML = picks.map((k) => '<button type="button" class="chip" data-remove="' + k + '" aria-label="' + T('Remove ', 'Quitar ') + itemName(k) + '">' + itemName(k) + '<b aria-hidden="true">×</b></button>').join('');
   $('#hearts').innerHTML = Array.from({ length: MAX }, (_, i) => '<span' + (i < picks.length ? ' class="on"' : '') + '>♥</span>').join('');
   $('#pick-text').textContent = picks.length ? countText() + (full ? T(' · tap one to swap', ' · toca uno para cambiar') : '') : T('Tap a guiso to pick it · up to 6', 'Toca un guiso para escogerlo · hasta 6');
